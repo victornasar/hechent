@@ -62,11 +62,17 @@ Version reviewed: 0.15.48.
 
 **Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`), and the router every worker must read.
 
-### Lauren Tan / AIE talk (2026-12-07)
+### Lauren Tan / AIE talk and follow-up (2026-12-07)
 
-**Taken:** Prefer concrete techniques that push agent judgment into determinism (codebase shape, static analysis, tests, formal methods, runtime checks, CI and eval feedback loops) over the branding term "software factory," which no longer names a distinct practice. Agent judgment (rules, skills, prompts) is the thin residual and must be eval'd. Matches Hechent's levers-over-rulebooks stance and cut rules; no new philosophy section added from the talk's taxonomy.
+**Taken**
 
-**Rejected:** Keeping "software factory" as Hechent's public metaphor.
+- Prefer naming concrete techniques over "software factory," which no longer distinguishes a practice from ordinary software engineering. Matches Hechent dropping the metaphor.
+- Push judgment into determinism where possible (codebase shape, static analysis, tests, formal methods, runtime checks, CI and eval loops). Agent judgment (rules, skills, prompts) is the residual that must be eval'd. No new philosophy taxonomy from the list.
+- Rules and skills as temporary bugfixes for model behavior that stronger models absorb: already Hechent's [Skills expire](../../PHILOSOPHY.md#skills-expire).
+- Programming language choice as part of the agent harness: noted; Hechent does not add a language principle from this.
+- Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers.
+
+**Rejected:** Treating "factory" as a useful product category; expanding Hechent principles for the residual-size debate (how large agent judgment is across the SDLC). Cut rules already decide whether a judgment skill earns its keep.
 
 ## rstack (`michaelshimeles/rstack`)
 
