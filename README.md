@@ -58,21 +58,31 @@ Each tool you invoke is judged by its first real uses, logged with evidence in `
 
 ## Install
 
-Each skill is a folder with a `SKILL.md` file. Link or copy the folders in [`skills/`](skills/) to wherever your agent loads skills from, then start a new session:
+Each skill is a folder with a `SKILL.md` file.
+
+**Claude Code** — link into personal skills, then start a new session:
 
 ```bash
 for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ```
 
-| Agent | Project skills | Personal skills |
-|---|---|---|
-| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
-| Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
-| Other agents that load `SKILL.md` folders | see your agent's docs | |
+**Grok Build** — run the adapter install (Agents Window + Terminal UI). Linking into `~/.cursor/skills/` alone does not show Hechent in `/`:
+
+```bash
+./adapters/grok-build/install.sh
+```
+
+Fully quit and reopen Grok Build, then invoke `/run-ticket` in a new chat. Details: [`adapters/grok-build/`](adapters/grok-build/).
+
+| Agent | How |
+|---|---|
+| Claude Code | `~/.claude/skills/` or `.claude/skills/` |
+| Grok Build | local plugin via `adapters/grok-build/install.sh` → `~/.cursor/plugins/local/hechent` |
+| Other agents that load `SKILL.md` folders | see your agent's docs |
 
 The tools need no pointer in your project's `AGENTS.md`. Invoke them by name, for example `/restate` and then `/run-ticket` with the prompt it writes. The rulebook skills are model-invoked and need the pointer in [`templates/agents-snippet.md`](templates/agents-snippet.md).
 
-Tested so far with Claude Code. Cursor was tested only with the rulebook skills.
+Tested so far with Claude Code. Grok Build loads the plugin from `~/.cursor/plugins/local/hechent`; only the rulebook skills have been eval-tested in this harness.
 
 ## Learn more
 

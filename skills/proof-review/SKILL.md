@@ -1,6 +1,6 @@
 ---
 name: proof-review
-description: Review a change in a fresh context by re-running its proof first: confirm each check fails without the change and passes with it, break the change to see the proof catch it, then read the diff for root cause and spread. Use when asked to review a branch, diff, or pull request that should come with checks.
+description: "Review a change in a fresh context by re-running its proof first: confirm each check fails without the change and passes with it, break the change to see the proof catch it, then read the diff for root cause and spread. Use when asked to review a branch, diff, or pull request that should come with checks."
 disable-model-invocation: true
 ---
 

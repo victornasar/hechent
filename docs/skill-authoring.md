@@ -27,7 +27,7 @@ description: Decide how much planning and verification a coding task needs befor
 ```
 
 - Allowed keys: `name`, `description`, `disable-model-invocation`, `license`, `compatibility`, `metadata`. Anything else is a typo or a harness-specific key that belongs in an adapter. **(checked)**
-- `description` is at most 400 characters. **(checked)** It is loaded into every session, so it is the costliest text in the skill. Lead with what the skill does, then the distinct situations that should trigger it. One trigger per situation; synonyms are not extra situations.
+- `description` is at most 400 characters. **(checked)** It is loaded into every session, so it is the costliest text in the skill. Lead with what the skill does, then the distinct situations that should trigger it. One trigger per situation; synonyms are not extra situations. Quote the value if it contains `: ` — unquoted, that is invalid YAML and Grok Build drops the skill from discovery. **(checked)**
 - Default to user-invoked (`disable-model-invocation: true`): the skill costs context only when someone reaches for it ([ADR 0005](adr/0005-levers-over-rulebooks.md)). Make a skill model-invoked only when its eval shows that invocation by the model changes an outcome. `assess`, `grill`, and `verify` predate this rule and stay model-invoked until the race decides them.
 
 ## Body

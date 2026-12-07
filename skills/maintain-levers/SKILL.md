@@ -1,6 +1,6 @@
 ---
 name: maintain-levers
-description: Re-check a repository's verifier and checks against its current code: add checks for features that have none, remove checks for features that are gone, and repair checks that no longer fail when their feature breaks. Use when asked to audit or refresh a verifier or test harness, or after a stretch of feature work.
+description: "Re-check a repository's verifier and checks against its current code: add checks for features that have none, remove checks for features that are gone, and repair checks that no longer fail when their feature breaks. Use when asked to audit or refresh a verifier or test harness, or after a stretch of feature work."
 disable-model-invocation: true
 ---
 

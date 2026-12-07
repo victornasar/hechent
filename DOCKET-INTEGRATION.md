@@ -112,7 +112,7 @@ Docket's completion procedure is the "default ending of every Ticket" in `core/W
 
 Hechent may carry out this procedure only when **all** of these hold:
 
-1. **A Docket Pass exists.** It came from Docket's Review as the attached Docket's adapter defines it: a separate reviewer context, handed the Ticket and the diff. Hechent's own review, a same-context role switch, or green gates are not a Pass. Under Docket's Cursor adapter the review is a documented approximation (a fresh chat); say so when quoting the Pass.
+1. **A Docket Pass exists.** It came from Docket's Review as the attached Docket's adapter defines it: a separate reviewer context, handed the Ticket and the diff. Hechent's own review, a same-context role switch, or green gates are not a Pass. Under Docket's Grok Build adapter (still shipped as `adapters/cursor`) the review is a documented approximation (a fresh chat); say so when quoting the Pass.
 2. **The Pass is for the current state.** No implementation change since the Review, and `docket check-evidence <ticket>` exits 0 immediately before marking (the attestation is not stale).
 3. **Nothing is open.** No unresolved CONFIRM or ESCALATE, and no outstanding send-back item.
 4. **The human has not reserved the transition** for themselves, in this task or in the repo's instructions.
@@ -154,4 +154,4 @@ Only Docket's public surface: the Ticket template and its sections, the Status v
 
 1. **Ticket granularity.** Hechent tickets are vertical slices sized to a session. Docket Tickets need exact files and a rollback plan up front. Whether one Hechent slice always maps to one Docket Ticket will be tested in Stage 4.
 2. **Wayfinder decisions.** Decision tickets resolve questions, not code, so they probably fall outside Docket's Ticket flow. Confirm against Docket's rules before Wayfinder ships.
-3. **Cursor.** Docket's Cursor adapter approximates independent Review with a fresh chat. Hechent should report that limitation rather than present it as equivalent.
+3. **Grok Build.** Docket's adapter for this harness (still shipped as `adapters/cursor`) approximates independent Review with a fresh chat. Hechent should report that limitation rather than present it as equivalent.

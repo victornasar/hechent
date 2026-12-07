@@ -111,6 +111,23 @@ class CheckTests(unittest.TestCase):
         self.write_skill("example", skill_text(description="x" * 401))
         self.assertTrue(any("description is 401 chars" in e for e in self.errors()))
 
+    def test_unquoted_description_with_colon_space_fails(self):
+        # Grok Build parses frontmatter as YAML and drops the skill.
+        self.write_skill(
+            "example",
+            skill_text(description="Do the thing: then another thing. Use when testing."),
+        )
+        self.assertTrue(any("invalid YAML" in e for e in self.errors()))
+
+    def test_quoted_description_with_colon_space_passes(self):
+        text = (
+            '---\nname: example\n'
+            'description: "Do the thing: then another thing. Use when testing."\n'
+            "---\n" + VALID_BODY
+        )
+        self.write_skill("example", text)
+        self.assertEqual(self.errors(), [])
+
     def test_folded_description_is_read(self):
         text = "---\nname: example\ndescription: >\n  Folded line one.\n  Line two.\n---\n" + VALID_BODY
         self.write_skill("example", text)

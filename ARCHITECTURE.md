@@ -93,7 +93,7 @@ The portable unit is a folder following the open Agent Skills format: `skills/<n
 |---|---|---|---|
 | Claude Code | `~/.claude/skills`, `.claude/skills`, plugins | `CLAUDE.md`; also loads `AGENTS.md` directly (observed in 2.1.332) | Observed on this machine |
 | Codex | `~/.agents/skills`; honors `agents/openai.yaml` for invocation policy | `AGENTS.md` | Matt Pocock's link script and pstack's mirror notes |
-| Cursor | Plugins with a `skills` directory (`.cursor-plugin/plugin.json`) | `AGENTS.md`, `.cursor/rules/` | pstack ships a Cursor plugin manifest |
+| Grok Build | Repo-root `.cursor-plugin/plugin.json` + `plugin.json`; install via `adapters/grok-build/install.sh` into `~/.cursor/plugins/local/hechent`, `~/.grok/plugins/hechent`, project `.cursor/skills/`, and `[plugins].enabled`. Paths still use the `.cursor` prefix in the Agents Window | `AGENTS.md`, `.cursor/rules/` | Observed: personal skill links alone are not enough; plugin install + enable + restart required |
 | Others | `npx skills add` (skills.sh) installs into many agents | `AGENTS.md` | pstack and Matt's install docs |
 
 Rows sourced from other projects are unverified until Hechent is installed into each harness and the skill is observed loading. Harness-specific behavior in a skill is written as a capability ("run the tests", "ask the user").
@@ -107,6 +107,9 @@ DOCKET-INTEGRATION.md the optional handoff to Docket
 AGENTS.md             instructions for agents changing Hechent
 README.md             human entry point
 LICENSE               MIT
+plugin.json           Agent Plugins manifest (Grok Build)
+.cursor-plugin/       Grok Build plugin manifest
+.cursor/skills/       project skill links for Grok Build (from install.sh)
 docs/
   guide.md            walkthrough of the older rulebook skills, standalone and with Docket
   skill-authoring.md  the convention every skill follows
@@ -119,7 +122,8 @@ scripts/
 skills/               one folder per skill
 templates/            text Hechent installs into target repos (`agents-snippet.md`)
 evals/                one folder per skill, plus race/
-adapters/             (when needed) per-harness packaging
+adapters/
+  grok-build/         Grok Build plugin manifest + install.sh
 ```
 
 ## Influences

@@ -1,6 +1,6 @@
 ---
 name: run-ticket
-description: Take one ticket to a finished, reviewed change on its own branch without the user steering: checks written first and seen failing, a root-cause fix, every gate green, then fresh-context review rounds until approved. Use when the user hands over a ticket, issue, or bug report and asks for it to be done.
+description: "Take one ticket to a finished, reviewed change on its own branch without the user steering: checks written first and seen failing, a root-cause fix, every gate green, then fresh-context review rounds until approved. Use when the user hands over a ticket, issue, or bug report and asks for it to be done."
 disable-model-invocation: true
 ---
 

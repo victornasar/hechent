@@ -68,6 +68,19 @@ def parse_frontmatter(text):
         value = match.group(2).strip()
         if value in (">", "|", ">-", "|-"):
             value = ""
+        # Grok Build parses frontmatter as YAML. An unquoted plain scalar that
+        # contains ": " is invalid YAML and the skill is dropped from discovery.
+        if (
+            value
+            and value[0] not in "\"'|>"
+            and ": " in value
+        ):
+            return (
+                None,
+                lines,
+                "unquoted frontmatter value contains ': ' (invalid YAML) for key %r"
+                % current,
+            )
         fields[current] = value.strip("\"'")
     return fields, lines[end + 1 :], None
 

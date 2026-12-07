@@ -29,7 +29,7 @@ Docket is per project. You can attach it to one repo and not another.
 
 ### Hechent (every project)
 
-1. Copy the folders in [`skills/`](../skills/) into `.claude/skills/` (Claude Code) or `.cursor/skills/` (Cursor). Use `~/.claude/skills/` to have them in every project.
+1. Claude Code: copy or link [`skills/`](../skills/) into `.claude/skills/` (or `~/.claude/skills/` for every project). Grok Build: run [`adapters/grok-build/install.sh`](../adapters/grok-build/install.sh), then reload the window.
 2. Paste [`templates/agents-snippet.md`](../templates/agents-snippet.md) into the project's `AGENTS.md`.
 
 That's it. You don't call the skills by name. The snippet tells the agent when to use each one.

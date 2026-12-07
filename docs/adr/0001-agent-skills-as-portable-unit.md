@@ -4,7 +4,7 @@
 
 ## Context
 
-Hechent must work in Cursor and Claude Code today and should not lock out Codex or other agents. The options were a custom source format compiled into each harness's format, one large instruction file per harness, or the open Agent Skills format (`skills/<name>/SKILL.md` with `name` and `description` frontmatter) that several harnesses already load.
+Hechent must work in Grok Build and Claude Code today and should not lock out Codex or other agents. The options were a custom source format compiled into each harness's format, one large instruction file per harness, or the open Agent Skills format (`skills/<name>/SKILL.md` with `name` and `description` frontmatter) that several harnesses already load. (This ADR originally said Cursor; that product is now Grok Build. On-disk paths still use the `.cursor` prefix.)
 
 ## Decision
 
