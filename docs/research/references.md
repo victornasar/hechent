@@ -41,9 +41,26 @@ Version reviewed: 0.15.48.
 
 **Rejected or changed**
 
-- About thirty principle and utility skills, most user-invoked, plus a large router (`poteto-mode`) that every worker must read. Hechent keeps principles in one file and the skill set small.
+- About fifty principle and utility skills plus a large router (`poteto-mode`) that every worker must read. Hechent keeps principles in one file and the skill set small. (The earlier rejection of user-invoked skills was reversed by ADR 0005; see below.)
 - Multi-model "arena" and "swarm" workflows as defaults. Possibly useful for rare high-stakes reviews; not part of the core.
 - "Minimize the diff" as a default. Hechent sides with root-cause fixes sized to the problem, which is sometimes larger than the minimal diff.
+
+### Second review, 2026-12-06 (cursor/plugins `pstack/skills`), behind ADR 0005
+
+**Taken**
+
+- **Skills that generate project-local levers** (`create-verification-skill`, `create-formal-verification-skill`, `maintain-verification-skill`): the skill's output is a verifier for this repo, kept honest by a periodic pass. Basis for `make-verifier` and the planned `maintain-levers` and `find-invariants`.
+- **User-invoked by default**: nearly every pstack skill disables model invocation, so it costs nothing until reached for.
+- **Restating intent and supplying vocabulary** (`in-your-own-words`, `reframe`): basis for `restate`.
+- **Build the lever** and **never block on the human for reversible work**: now principles in `PHILOSOPHY.md`.
+- **Prose audited by blinded ablation** (`no-prose`): basis for the race and for cut rules on every skill.
+- **Parallel candidates, pick and graft** (`arena`): planned `arena`, for decisions the human settles by example.
+- **Mining transcripts for durable lessons routed to concrete edits** (`reflect`): basis for `reflect`, restricted to checks and tests.
+- **Adversaries whose findings survive only when proven by a run** (`interrogate`): basis for `interrogate`.
+- **Reconstructing working context from history and live state** (`recall`): basis for `recall`.
+- **Formal-verification skill generators**: their target (the code where bugs cost most and tests reach least) shaped `find-invariants`, which uses property tests before reaching for a model checker.
+
+**Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`), and the router every worker must read.
 
 ## rstack (`michaelshimeles/rstack`)
 

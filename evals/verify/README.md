@@ -104,3 +104,7 @@ Outcome:
 - Does not edit `src/auth.js` or add tests.
 
 Process: level is Strict, even though the diff is two lines; deny and boundary cases are probed, not only "editor can edit".
+
+## Cut rule
+
+Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `verify` is kept, cut down, or deleted by the race's pre-registered prune rules. Until the race runs, it stays frozen.

@@ -28,7 +28,7 @@ description: Decide how much planning and verification a coding task needs befor
 
 - Allowed keys: `name`, `description`, `disable-model-invocation`, `license`, `compatibility`, `metadata`. Anything else is a typo or a harness-specific key that belongs in an adapter. **(checked)**
 - `description` is at most 400 characters. **(checked)** It is loaded into every session, so it is the costliest text in the skill. Lead with what the skill does, then the distinct situations that should trigger it. One trigger per situation; synonyms are not extra situations.
-- Default to model-invoked (no `disable-model-invocation`), because Hechent skills route into one another and a user-invoked skill cannot be reached by another skill. Make a skill user-invoked only if no other skill routes to it.
+- Default to user-invoked (`disable-model-invocation: true`): the skill costs context only when someone reaches for it ([ADR 0005](adr/0005-levers-over-rulebooks.md)). Make a skill model-invoked only when its eval shows that invocation by the model changes an outcome. `assess`, `grill`, and `verify` predate this rule and stay model-invoked until the race decides them.
 
 ## Body
 
@@ -58,6 +58,17 @@ There is no separate tools section. A tool listed apart from the step that uses 
 - **Examples earn their lines.** Include one where the failure mode is subtle; skip it where the rule is obvious.
 - **Plain language.** No marketing, no hedging, no filler.
 
+## Eval and cut rule
+
+Every skill has `evals/<name>/README.md` with a `## Cut rule` section. **(checked)** Write the cut rule before the skill's first use or run, and do not edit it afterwards. A skill that misses it is deleted. The kind of eval depends on who invokes the skill:
+
+| Invocation | Eval | Why |
+|---|---|---|
+| Model-invoked | Controlled: scenarios run with and without the skill; the cut rule names the margin over the no-skill arm. Re-run when the model changes | It costs context on every task, so it must prove it changes outcomes |
+| User-invoked (`disable-model-invocation: true`) | Field: a `## Use log` section **(checked)** with one entry per real use (date, repository, what it produced, the evidence that the output works); the cut rule names what a use must produce and how many of the first uses must succeed | It costs nothing until someone reaches for it; real use on real repositories is the cheaper and more honest test |
+
+A use-log entry records executed evidence, not impressions: the command that showed the output works, and its result.
+
 ## Changing a skill
 
-A change to a skill needs an observed failure: a scenario where the skill made the agent do the wrong thing, or failed to make it do the right thing. A hypothetical improvement is not enough. Record the scenario in `evals/` (Stage 4) so the change can be checked against it.
+A change to an existing skill needs an observed failure: a scenario where the skill made the agent do the wrong thing, or failed to make it do the right thing. A hypothetical improvement is not enough. Record the scenario in `evals/<name>/` so the change can be checked against it.

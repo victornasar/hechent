@@ -25,7 +25,8 @@ Run all three before reporting a change as done, and report their actual output.
 ## Rules for this repo
 
 - **One meaning, one place.** Principles live in `PHILOSOPHY.md`, structure in `ARCHITECTURE.md`, skill format in `docs/skill-authoring.md`. Other files link to them instead of restating them. If you find a duplicate, collapse it.
-- **Complexity needs an observed failure.** Do not add a skill, section, step, or artifact because it might help. Add it when a scenario shows its absence causes a wrong outcome. Record the scenario under `evals/` once that directory exists.
+- **Complexity needs evidence.** Do not add a section, step, or artifact to an existing skill because it might help; add it when a scenario shows its absence causes a wrong outcome, and record the scenario under `evals/`. A new skill may enter as a hypothesis only with a pre-registered eval and cut rule (`scripts/check.py` enforces the file), and is deleted if it misses the rule.
+- **Prefer a lever to prose.** A new skill should leave code behind in the target repo (a verifier, a check, a test), not instructions reread on every task ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)).
 - **Prefer a check to a rule.** If a convention can be enforced by `scripts/check.py`, add it there with a test instead of adding prose.
 - **Keep ARCHITECTURE.md true.** When a skill, artifact location, or directory changes, update ARCHITECTURE.md in the same change. A stale inventory is a router that lies.
 - **Ideas, not text.** Do not copy text from pstack, Matt Pocock's skills, rstack, or other projects. Note the influence in `docs/research/references.md`.

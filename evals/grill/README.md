@@ -78,3 +78,7 @@ Two runs per scenario per arm, fresh sessions, neutral fixture names, prompt onl
 ## Out of scope
 
 Routing (owned by `assess`), Wayfinder, and the quality of the eventual implementation beyond what O4 and O5 require.
+
+## Cut rule
+
+Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `grill` is kept, cut down, or deleted by the race's pre-registered prune rules. Until the race runs, it stays frozen.

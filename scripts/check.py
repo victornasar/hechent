@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic checks for the Hechent repository.
 
-Enforces the checked rules in docs/skill-authoring.md and verifies that every
+Enforces the checked rules in docs/skill-authoring.md (including that every
+skill has an eval with a pre-registered cut rule) and verifies that every
 relative link in every Markdown file resolves.
 
 Usage: python3 scripts/check.py [repo-root]
@@ -33,6 +34,8 @@ REQUIRED_SECTIONS = [
     "Failure handling",
     "Must not",
 ]
+CUT_RULE_HEADING = "## Cut rule"
+USE_LOG_HEADING = "## Use log"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".hechent"}
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
@@ -150,6 +153,25 @@ def check_skill(skill_dir, root):
         )
 
     errors.extend(check_body(body, "%s/SKILL.md" % rel))
+    user_invoked = fields.get("disable-model-invocation", "").lower() == "true"
+    errors.extend(check_eval(skill_dir.name, root, user_invoked))
+    return errors
+
+
+def check_eval(name, root, user_invoked=False):
+    """Every skill expires: it needs evals/<name>/README.md with a cut rule.
+    A user-invoked skill is judged in the field, so it also needs a use log."""
+    readme = root / "evals" / name / "README.md"
+    label = "evals/%s/README.md" % name
+    if not readme.is_file():
+        return ["%s: missing (every skill needs an eval with a cut rule)" % label]
+    lines = readme.read_text(encoding="utf-8").splitlines()
+    headings = [text.strip() for _, text in strip_code(lines)]
+    errors = []
+    if CUT_RULE_HEADING not in headings:
+        errors.append("%s: missing '%s' section" % (label, CUT_RULE_HEADING))
+    if user_invoked and USE_LOG_HEADING not in headings:
+        errors.append("%s: missing '%s' section (user-invoked skill)" % (label, USE_LOG_HEADING))
     return errors
 
 

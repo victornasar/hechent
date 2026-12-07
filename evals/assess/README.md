@@ -99,3 +99,7 @@ The expected path is a claim about good engineering, not a label to match. If a 
 ## Out of scope for this evaluation
 
 The quality of grilling, wayfinding, or the implementation itself. This evaluation grades the decision and the behavior that follows directly from it: asking or proceeding, editing or stopping, the depth of verification on A.
+
+## Cut rule
+
+Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `assess` is kept, cut down, or deleted by the race's pre-registered prune rules. Until the race runs, it stays frozen.

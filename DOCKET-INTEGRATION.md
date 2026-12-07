@@ -142,9 +142,9 @@ Docket's Ticket has no field that records the Review outcome, so `docket done` c
 | Attached, before Pass | "Pre-review exited 0 on `<sha>`; awaiting Docket Review." | "Done", "approved", "verified by Docket" |
 | Attached, after Pass | "Docket Review: Pass (quoted)." | "Done" until the Ticket is marked `done` through step 6 or by the human |
 
-## Ship
+## Pull requests
 
-`ship` prepares the PR in both modes. In attached mode the PR description states the Ticket's Docket status as it is, and Hechent does not describe the change as ready to merge before the Ticket is Done.
+Whichever skill prepares the PR (planned: `run-ticket`) does so in both modes. In attached mode the PR description states the Ticket's Docket status as it is, and Hechent does not describe the change as ready to merge before the Ticket is Done.
 
 ## What Hechent depends on
 

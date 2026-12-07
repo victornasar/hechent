@@ -41,10 +41,14 @@ class CheckTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def write_skill(self, folder, text):
+    def write_skill(self, folder, text, eval_text="# Eval\n\n## Cut rule\nx\n"):
         path = self.root / "skills" / folder / "SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
+        if eval_text is not None:
+            readme = self.root / "evals" / folder / "README.md"
+            readme.parent.mkdir(parents=True, exist_ok=True)
+            readme.write_text(eval_text, encoding="utf-8")
         return path
 
     def errors(self):
@@ -52,6 +56,40 @@ class CheckTests(unittest.TestCase):
 
     def test_valid_skill_passes(self):
         self.write_skill("example", skill_text())
+        self.assertEqual(self.errors(), [])
+
+    def test_skill_without_eval_fails(self):
+        self.write_skill("example", skill_text(), eval_text=None)
+        self.assertEqual(
+            self.errors(),
+            ["evals/example/README.md: missing (every skill needs an eval with a cut rule)"],
+        )
+
+    def test_eval_without_cut_rule_fails(self):
+        self.write_skill("example", skill_text(), eval_text="# Eval\n\n## Scenarios\nx\n")
+        self.assertEqual(self.errors(), ["evals/example/README.md: missing '## Cut rule' section"])
+
+    def test_cut_rule_inside_code_fence_does_not_count(self):
+        self.write_skill("example", skill_text(), eval_text="# Eval\n```\n## Cut rule\n```\n")
+        self.assertEqual(self.errors(), ["evals/example/README.md: missing '## Cut rule' section"])
+
+    def test_user_invoked_skill_needs_use_log(self):
+        self.write_skill("example", skill_text(extra="disable-model-invocation: true\n"))
+        self.assertEqual(
+            self.errors(),
+            ["evals/example/README.md: missing '## Use log' section (user-invoked skill)"],
+        )
+
+    def test_user_invoked_skill_with_use_log_passes(self):
+        self.write_skill(
+            "example",
+            skill_text(extra="disable-model-invocation: true\n"),
+            eval_text="# Eval\n\n## Cut rule\nx\n\n## Use log\nNone yet.\n",
+        )
+        self.assertEqual(self.errors(), [])
+
+    def test_model_invoked_skill_needs_no_use_log(self):
+        self.write_skill("example", skill_text(extra="disable-model-invocation: false\n"))
         self.assertEqual(self.errors(), [])
 
     def test_empty_repo_passes(self):
