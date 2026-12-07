@@ -1,50 +1,68 @@
 # Hechent
 
-Hechent is a small set of skills that make coding agents work more like careful engineers. It doesn't make them write more code or run more agents. It changes three habits:
+Hechent is a set of tools for running coding agents like a software factory. You say what you want, an agent takes the ticket to a branch with a proof anyone can re-run, and you accept the result without reading every line or steering it round by round.
 
-- **Decide how much care a change needs before starting.** A typo fix should take seconds. A change to who can delete data should get scrutiny. Diff size tells you neither.
-- **Don't make decisions that belong to the person asking.** When a request leaves a real choice open (how a discount interacts with tax, which license to use), ask. When the code already answers the question, look it up instead of asking.
-- **Never claim something works without evidence.** Run the check, look at the real result, and say plainly what was and wasn't verified.
+## How it works
 
-The idea behind it: you don't need an elaborate agent pipeline. You need good engineering habits, deterministic tools (compilers, tests, linters) wherever they can settle a question, and reasoning spent only where it's actually needed.
+**Build levers, not rulebooks** ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)). A rulebook is prose the agent rereads on every task, and it gets less useful as models get smarter. A lever is code the agent leaves in your repo: a verifier that drives your real app, a lint, a regression test. It gets more useful as models get smarter, and anyone can re-run it.
 
-## What changes when you install it
+Three ideas follow from that:
 
-| You ask for | Without Hechent, agents often | With Hechent, the agent |
+- **Skills are tools, not guidance.** You invoke one by name and it runs to the end on its own, like a command. It costs nothing until you call it. Nobody walks it through a ticket step by step.
+- **Every check is seen failing.** A check that cannot fail proves nothing. Each one is proven by breaking the behavior it covers, breaking the effect (the state change) rather than the trigger (the button or toast). Expected values are written out, never imported from the code under test.
+- **Every skill expires.** Each ships with a cut rule written before its first use. If it misses the rule, it is deleted. Models improve, and a skill that once helped can become noise.
+
+## The loop
+
+```
+restate        your words → a goal grounded in the code, ready to hand off
+run-ticket     ticket → branch + re-runnable proof
+                 proof first, seen failing → root-cause fix → all gates
+                 → fresh-context proof-review, fix, repeat (up to 3 rounds)
+                 → anything out of scope becomes a follow-up ticket
+you            accept or reject the result
+```
+
+The checks `run-ticket` relies on come from the lever tools: `make-verifier` builds them once, `maintain-levers` keeps them honest, and `bugs-to-tests` turns past fixes into guards. You step in at two points only: saying what you want and accepting the result. When a reversible choice is yours, `arena` builds the options and you pick by looking.
+
+## The tools
+
+| Group | Skill | What it does |
 |---|---|---|
-| "Fix the typo in the README" | Fix it | Fixes it, checks the diff, done. No extra ceremony |
-| "Add a discount field to orders" | Pick their own rules for tax and refunds, build it, then mention the choices afterwards | Reads the tax and refund code, asks the few questions only you can answer, with a recommended answer for each, and builds nothing until you reply |
-| "Let support staff view invoices" | Add the role and test it | Adds the role, tests what support can *and can't* do, and flags the change for human review because it touches permissions |
-| "Remove the unused legacy table" | Usually check first | Searches first, finds the table is still used by a report, and stops before deleting anything |
-| "Verify my change" | Run the unit tests and report success | Also checks behavior the tests don't cover (for example, loads the page in a browser), compares against the code before the change, and reports exactly what was proven |
+| Say what you want | [`restate`](skills/restate/SKILL.md) | Says your goal back, grounded in your code, with the expert terms and what you haven't considered, and writes a prompt ready to hand off |
+| | [`interrogate`](skills/interrogate/SKILL.md) | Independent attackers try to break a plan or change. Only findings they prove by running something count |
+| | [`arena`](skills/arena/SKILL.md) | Builds two to four working versions so you choose by looking instead of specifying |
+| Leave checks behind | [`make-verifier`](skills/make-verifier/SKILL.md) | One command that runs your real app and checks every feature, each check seen failing once |
+| | [`maintain-levers`](skills/maintain-levers/SKILL.md) | Keeps that verifier honest as the code changes: new features covered, orphans dropped, hollow checks repaired |
+| | [`bugs-to-tests`](skills/bugs-to-tests/SKILL.md) | Turns bugs you've already fixed into tests that fail if the bug comes back |
+| | [`prose-to-checks`](skills/prose-to-checks/SKILL.md) | Turns written rules into checks, then proposes deleting the prose |
+| | [`find-invariants`](skills/find-invariants/SKILL.md) | Finds rules your code silently relies on, then proves them or breaks them |
+| Get tickets done | [`run-ticket`](skills/run-ticket/SKILL.md) | Ticket in; branch plus re-runnable proof out, reviewed by its own loop |
+| | [`proof-review`](skills/proof-review/SKILL.md) | Reviews by re-running the proof and breaking the change, then reads the code |
+| | [`reflect`](skills/reflect/SKILL.md) | Turns what went wrong in a session into checks, not advice |
+| | [`recall`](skills/recall/SKILL.md) | "Where did I leave off?" from git, worktrees, and pull requests |
 
-## The skills
-
-| Skill | What it does | Status |
-|---|---|---|
-| [`assess`](skills/assess/SKILL.md) | Runs before any change. Decides two things separately: how much planning the work needs, and how much verification. Then identifies what needs a human: an open decision, a confirmation before an irreversible action, or a review afterwards | Stable |
-| [`verify`](skills/verify/SKILL.md) | Establishes, by actually running things, whether a change works. Read-only: it reports problems and their causes, and does not quietly fix them | Stable |
-| [`grill`](skills/grill/SKILL.md) | Resolves open decisions with the fewest useful questions. It separates what's already settled, what the agent can decide itself, and what only you can decide | Stable |
-
-Planning paths that `assess` chooses between:
-
-- **One-shot.** The intent is clear: do it, verify it, report.
-- **Grill.** A decision that matters is still open: ask first.
-- **Map it out.** Too big or too uncertain for one session: work out the decisions before building. Not built yet.
+The older rulebook skills, [`assess`](skills/assess/SKILL.md), [`grill`](skills/grill/SKILL.md), and [`verify`](skills/verify/SKILL.md), are frozen and on trial against levers in a [race](evals/race/README.md) whose prune rules were written before any run. The race is built and has not run yet.
 
 ## Does it work?
 
-Each skill is tested the same way: realistic scenarios, run in fresh agent sessions that only see the user's request, with and without the skill installed, and graded against criteria written *before* the skill.
+Each tool you invoke is judged by its first real uses, logged with evidence in `evals/<name>/README.md`. So far, on one real game repo:
 
-- **`verify`:** 10 of 10 sessions with the skill met every outcome, against 3 of 10 without it. The difference came from checking the code before the change instead of assuming, and from finding everything that calls a changed permission check.
-- **`assess`:** 21 of 22 sessions with the skill met every outcome, against 12 of 22 without it. The gains were exactly where it was aimed: agents stopped making consequential decisions for the user and flagged permission changes for review. Trivial changes stayed cheap: a one-word fix costs about 1.35× the no-skill baseline.
-- **`grill`:** without it, agents filled their question budget with choices they should have made themselves (columns, rounding, where a field lives) and reopened decisions already agreed. With it, nearly every question is one only the user can answer, agreed decisions stay settled when new information turns up, and follow-up questions wait for the answers they depend on. In the final runs, no session wrote code while a decision that was the user's stayed open.
+- `make-verifier` left an 11-check verifier and surfaced a real chart bug while it was being built.
+- `proof-review`, in a fresh session, found that two of those checks passed with their feature broken. The fix went into the skills: break the effect, not the trigger.
+- `maintain-levers` took the verifier from 11 to 26 checks; all 37 deliberate breaks were caught.
+- `run-ticket` fixed the chart bug unassisted. Its own review loop approved it after two rounds, for $2.28.
+- `bugs-to-tests` turned past fixes into tests proven to fail with each fix reverted.
 
-The scenarios, grading criteria, results, and every session transcript are in [`evals/`](evals/). Read them before trusting the numbers above.
+`restate`, `interrogate`, `arena`, `prose-to-checks`, and `find-invariants` have no real use yet. They stay under their cut rules until they do.
 
 ## Install
 
-Each skill is a folder with a `SKILL.md` file. Copy the folders in [`skills/`](skills/) to wherever your agent loads skills from:
+Each skill is a folder with a `SKILL.md` file. Link or copy the folders in [`skills/`](skills/) to wherever your agent loads skills from, then start a new session:
+
+```bash
+for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
+```
 
 | Agent | Project skills | Personal skills |
 |---|---|---|
@@ -52,27 +70,27 @@ Each skill is a folder with a `SKILL.md` file. Copy the folders in [`skills/`](s
 | Cursor | `.cursor/skills/` | `~/.cursor/skills/` |
 | Other agents that load `SKILL.md` folders | see your agent's docs | |
 
-Then add the short pointer in [`templates/agents-snippet.md`](templates/agents-snippet.md) to your project's `AGENTS.md`. It tells the agent when to use each skill. Claude Code and Cursor read `AGENTS.md` automatically.
+The tools need no pointer in your project's `AGENTS.md`. Invoke them by name, for example `/restate` and then `/run-ticket` with the prompt it writes. The rulebook skills are model-invoked and need the pointer in [`templates/agents-snippet.md`](templates/agents-snippet.md).
 
-Tested so far with Claude Code and Cursor.
+Tested so far with Claude Code. Cursor was tested only with the rulebook skills.
 
 ## Learn more
 
 | Read | For |
 |---|---|
-| [docs/guide.md](docs/guide.md) | A walkthrough of two sample issues with Hechent, and with Docket attached |
-| [PHILOSOPHY.md](PHILOSOPHY.md) | The principles, and the "evidence ladder" used to judge any claim |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the pieces fit: routing, artifacts, what's built and what's planned |
-| [docs/skill-authoring.md](docs/skill-authoring.md) | How the skills are written, if you want to change or add one |
+| [PHILOSOPHY.md](PHILOSOPHY.md) | The principles, and the evidence ladder used to judge any claim |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the pieces fit: the loop, the inventory and each tool's status, Docket |
+| [docs/skill-authoring.md](docs/skill-authoring.md) | How a skill is written, evaluated, and cut |
 | [docs/adr/](docs/adr/) | Key design decisions and why they were made |
-| [evals/](evals/) | How each skill was tested, with full results |
+| [evals/](evals/) | Each skill's cut rule and use log, and the race |
+| [docs/guide.md](docs/guide.md) | A walkthrough of the older rulebook skills, alone and with Docket |
 
 ## Contributing
 
-Changes to a skill need a real failure behind them: a scenario where the skill led an agent to the wrong outcome. Run the checks before proposing a change:
+A change to an existing skill needs an observed failure behind it. A new skill needs an eval with a cut rule written before its first use ([docs/skill-authoring.md](docs/skill-authoring.md)). Run the checks before proposing a change:
 
 ```bash
-python3 scripts/check.py                          # skill format and links
+python3 scripts/check.py                          # skill format, eval and cut rule, links
 python3 -m unittest discover -s scripts/tests -q  # tests for the checker
 ```
 
