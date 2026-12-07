@@ -81,4 +81,4 @@ Routing (owned by `assess`), Wayfinder, and the quality of the eventual implemen
 
 ## Cut rule
 
-Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `grill` is kept, cut down, or deleted by the race's pre-registered prune rules. Until the race runs, it stays frozen.
+Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `grill` is kept, cut down, or deleted by the race's pre-registered prune rules. Until then it stays frozen and starved (not extended); the race is deferred.

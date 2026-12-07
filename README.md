@@ -42,7 +42,7 @@ The checks `run-ticket` relies on come from the lever tools: `make-verifier` bui
 | | [`reflect`](skills/reflect/SKILL.md) | Turns what went wrong in a session into checks, not advice |
 | | [`recall`](skills/recall/SKILL.md) | "Where did I leave off?" from git, worktrees, and pull requests |
 
-The older rulebook skills, [`assess`](skills/assess/SKILL.md), [`grill`](skills/grill/SKILL.md), and [`verify`](skills/verify/SKILL.md), are frozen and on trial against levers in a [race](evals/race/README.md) whose prune rules were written before any run. The race is built and has not run yet.
+The older rulebook skills, [`assess`](skills/assess/SKILL.md), [`grill`](skills/grill/SKILL.md), and [`verify`](skills/verify/SKILL.md), are frozen and starved: do not extend them. Time goes to levers and the loop. A [race](evals/race/README.md) against levers is built and deferred; its prune rules still decide keep/cut if it runs ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)).
 
 ## Does it work?
 

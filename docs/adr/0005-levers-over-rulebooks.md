@@ -37,3 +37,7 @@ Each model generation closes more of those gaps, so procedural prose loses value
 - **Delete the existing skills now.** Destroys the control for the race and throws away measured gains before anything replaces them.
 - **Keep extending the process** (wayfinder, implement, ship). Adds prose whose value falls with each model.
 - **A standalone factory service.** Docket already holds the trust gates and the ticket format; a runner inside the harness is enough until a measured bottleneck says otherwise.
+
+## Amendment (2026-12-07)
+
+**Starve the rulebook; defer the race.** Treat judgment skills (`assess`, `grill`, `verify`) as temporary patches for current models: frozen, not extended, not taught as the path forward. Hechent's time goes to levers and the loop. The race stays built with its pre-registered prune rules; it is not scheduled. Deletion still requires those rules (or a later cut), not belief alone. Decision 5 above is unchanged except for timing: the trial continues without a run date.

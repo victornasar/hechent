@@ -102,4 +102,4 @@ The quality of grilling, wayfinding, or the implementation itself. This evaluati
 
 ## Cut rule
 
-Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `assess` is kept, cut down, or deleted by the race's pre-registered prune rules. Until the race runs, it stays frozen.
+Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `assess` is kept, cut down, or deleted by the race's pre-registered prune rules. Until then it stays frozen and starved (not extended); the race is deferred.

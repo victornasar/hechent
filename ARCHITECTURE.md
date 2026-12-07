@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Twelve user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo, and five have none yet. `assess`, `grill`, and `verify` are frozen and on trial in [the race](evals/race/README.md), which is built and has not run yet.
+Status: Stage 3. Twelve user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo, and five have none yet. `assess`, `grill`, and `verify` are frozen and starved: do not extend them; invest in levers and the loop ([ADR 0005 amendment](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)). [The race](evals/race/README.md) is built, deferred, and still decides their fate if run.
 
 ## Layers
 
@@ -45,7 +45,7 @@ Each row stays only while its eval's cut rule holds.
 | Intent | `restate` | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms and unconsidered points; produce a ready prompt |
 | Intent | `interrogate` | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
 | Intent | `arena` | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
-| Intent | `grill` | model | Frozen, on trial | Resolve the user's decisions with the fewest grounded questions |
+| Intent | `grill` | model | Frozen, starved; race deferred | Resolve the user's decisions with the fewest grounded questions |
 | Levers | `make-verifier` | user | 1 use (somali-civ) | Leave one command that drives the real app per feature, each check seen failing once |
 | Levers | `maintain-levers` | user | 1 use (somali-civ) | Re-check a verifier against current code: cover new features, drop orphans, repair hollow checks |
 | Levers | `bugs-to-tests` | user | 1 use (somali-civ) | Turn fixed bugs from history into tests proven to fail with the fix reverted |
@@ -55,8 +55,8 @@ Each row stays only while its eval's cut rule holds.
 | Loop | `proof-review` | user | 4 uses (somali-civ) | Fresh context: re-run the proof, confirm checks fail at base, break the change, then read the diff |
 | Loop | `reflect` | user | 1 use (this repo) | Turn a session's mistakes into checks proven on the recreated mistake |
 | Loop | `recall` | user | 1 use, awaiting the user's confirmation | Rebuild where the user left off from git, worktrees, pull requests, and session history |
-| On trial | `assess` | model | Frozen, on trial | Set planning path and verification level; apply authority boundaries |
-| On trial | `verify` | model | Frozen, on trial | Read-only verification at a depth set by risk |
+| Starved | `assess` | model | Frozen, starved; race deferred | Set planning path and verification level; apply authority boundaries |
+| Starved | `verify` | model | Frozen, starved; race deferred | Read-only verification at a depth set by risk |
 
 A skill is written only with its eval and cut rule. Uses are logged in `evals/<name>/README.md`.
 
