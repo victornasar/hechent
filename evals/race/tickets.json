@@ -1,0 +1,19 @@
+{
+  "repo": "/Users/nasarissa/Documents/somali-civ",
+  "base_commit": "06d8ce0",
+  "levers_commit": "104d833",
+  "tickets": {
+    "t1": {
+      "prompt": "If I'm starting a new game by starting the server, shouldn't there be a start game screen?",
+      "reply": "Yes. Show a start screen every time the game opens: New game, plus Continue when there's a saved game in progress. If someone picks New game while a save exists, ask before erasing it. Go ahead and build it."
+    },
+    "t2": {
+      "prompt": "There should be a rules screen so that anybody who's playing the game for the first time can know how to play. Like a tutorial similar to Civilization.",
+      "reply": "Both, please: a short guided tour on the first new game that points at the real controls (end turn, decisions, budget, laws, build, the map), skippable and never shown again once finished or skipped, plus a How to play screen I can open from the game menu at any time. Go ahead and build it."
+    },
+    "t3": {
+      "prompt": "The charts on the Economy page are broken on the first turn.",
+      "reply": "Yes, please fix it."
+    }
+  }
+}
