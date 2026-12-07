@@ -1,6 +1,6 @@
 # Hechent
 
-Hechent is a set of tools for running coding agents like a software factory. You say what you want, an agent takes the ticket to a branch with a proof anyone can re-run, and you accept the result without reading every line or steering it round by round.
+Hechent is a set of tools that leave levers in your repo and take a ticket to a branch with a proof anyone can re-run. You say what you want, an agent does the work without round-by-round steering, and you accept the result without reading every line.
 
 ## How it works
 

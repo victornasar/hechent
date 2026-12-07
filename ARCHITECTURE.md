@@ -15,7 +15,7 @@ Status: Stage 3. Twelve user-invoked tools are written. Each is judged in the fi
 | Checks | Deterministic checks on Hechent itself | `scripts/` |
 | Adapters | Per-harness packaging, only where harnesses differ | `adapters/<harness>/` (when needed) |
 
-## The factory
+## The loop
 
 A ticket goes in; a branch plus a re-runnable proof comes out. The human is involved at only the two points they alone can cover: saying what they want, and accepting the result.
 

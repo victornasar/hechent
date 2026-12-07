@@ -62,6 +62,12 @@ Version reviewed: 0.15.48.
 
 **Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`), and the router every worker must read.
 
+### Lauren Tan / AIE talk (2026-12-07)
+
+**Taken:** Prefer concrete techniques that push agent judgment into determinism (codebase shape, static analysis, tests, formal methods, runtime checks, CI and eval feedback loops) over the branding term "software factory," which no longer names a distinct practice. Agent judgment (rules, skills, prompts) is the thin residual and must be eval'd. Matches Hechent's levers-over-rulebooks stance and cut rules; no new philosophy section added from the talk's taxonomy.
+
+**Rejected:** Keeping "software factory" as Hechent's public metaphor.
+
 ## rstack (`michaelshimeles/rstack`)
 
 Version reviewed: default branch, 2026-11-25.

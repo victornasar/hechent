@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hechent",
   "version": "0.1.0",
-  "description": "Tools for running coding agents like a software factory: restate intent, leave levers, take a ticket to a reviewed branch with a re-runnable proof.",
+  "description": "Leave levers in your repo and take a ticket to a reviewed branch with a re-runnable proof: restate intent, build checks, run the loop.",
   "author": {
     "name": "Nasar Issa"
   },
