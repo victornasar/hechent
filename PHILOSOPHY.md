@@ -1,10 +1,10 @@
 # Philosophy
 
-**Ethos:** ship extremely fast at high quality. Agents already write code quickly; quality holds when the repo makes the right thing the default — types, boundaries, checks, proof you can re-run — not when a human reads every line or steers every step. Judgment (rules, skills, prompts) is the thin residual, eval'd and expired when the model or the environment absorbs it.
+**Ethos:** ship extremely fast at high quality. Agents already write code quickly; quality holds when the repo makes the right thing the default — types, boundaries, checks, proof you can re-run — not when a human reads every line or steers every step. Comments and other unenforceable prose are not part of that control: they go stale and give agents an escape hatch to justify a patch. Judgment (rules, skills, prompts) is the thin residual, eval'd and expired when the model or the environment absorbs it.
 
 Build levers, not rulebooks. A lever is code the agent leaves behind that checks or does the work: a verifier that drives the real app, a lint, a property test. It gets more valuable as models improve. A rulebook is prose the agent rereads on every task, and it gets less valuable as models improve ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)). Spend tokens where they buy something. The more deterministic, the better.
 
-Agents make engineering discipline more important, not less. They produce code faster than a human can check it, so whatever is not checked by a tool is checked by nobody, or by an expensive human at the end.
+Agents make engineering discipline more important, not less. They produce code faster than a human can check it, so whatever is not checked by a tool is checked by nobody, or by an expensive human at the end. The existing codebase is their primary input: every bad pattern, workaround, deprecated API, or piece of debt looks "established" and is more likely to be copied. At high volume that multiplies. Keep foundations clean — delete or constrain what you do not want reproduced — so new changes stay healthy.
 
 This file is the single source for Hechent's principles. Skills cite principles by name; they do not restate them.
 
@@ -12,7 +12,7 @@ This file is the single source for Hechent's principles. Skills cite principles 
 
 Invest from the base up. Wider, more deterministic layers first; prose last.
 
-1. **Codebase and static constraints.** Shape, APIs, types, lints, architecture boundaries, and what the history already says — so illegal states are hard to express and agents copy the right pattern by default.
+1. **Codebase and static constraints.** Shape, APIs, types, lints, architecture boundaries, and what the history already says — so illegal states are hard to express and agents copy the right pattern by default. Directory layout is context: put boundaries in the tree and enforce them with import or dependency rules so agents cannot wire the wrong layer to the wrong place. Remove dead and legacy surfaces you do not want copied.
 2. **Runtime and formal verification.** Tests, verifiers that drive the real app, invariants, property checks, and formal tools where they pay — proof of behavior, not explanation of intent.
 3. **Prose.** Rules, skills, prompts, agent reasoning — only for decisions the layers above cannot settle, and only while evals show they help.
 4. **Human review.** Judgment on what still cannot be automated. Spend it there, not on catching what a type checker would have caught.
@@ -119,8 +119,12 @@ Every skill is a hypothesis about a gap in the current model. It ships with an e
 
 When the same correction appears twice, make it impossible rather than writing it down again. Preference order: type constraint or lint rule, test, CI check, repository instruction, skill change.
 
-- In practice: a mechanical rule (banned API, import shape, file location) becomes a check. Only judgment calls become prose.
-- Not: a new skill for every problem.
+Nuance tends to become slop under agent volume. If correct use of an API needs careful judgment humans barely hold, do not leave it in product code with a warning — redesign the API or ban it with a check so the misuse cannot ship. Prose that explains the nuance will be ignored next run.
+
+**Ban justifying code comments.** Markdown, comments, rules, and skills are easy places to justify not doing the hard fix. Comments go stale; humans rarely read them; agents treat them as permission to patch around the clash (timers, retries, "do not remove" excuses). A small human correction also gets over-rotated into an unbreakable rule. Do not ship comments that explain a workaround, warn the next agent, or restate the code. Delete them. If the constraint is real, encode it as a lint or type error whose message names the root cause and the allowed path. Comments are not enforceable, so they are not the control. Keep only what a tool or license requires (for example a license header or a generated-file marker).
+
+- In practice: a mechanical rule (banned API, banned timer/patch pattern, import boundary between folders, file location) becomes a check whose failure text tells the agent what to fix. Only true judgment calls become prose in skills or AGENTS.md — and those expire under cut rules.
+- Not: a comment, skill, or AGENTS.md line that forbids a symptom while the wrong architecture stays reachable.
 
 ### Review the engineering system itself
 

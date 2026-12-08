@@ -69,12 +69,16 @@ Version reviewed: 0.15.48.
 - Prefer naming concrete techniques over "software factory," which no longer distinguishes a practice from ordinary software engineering. Matches Hechent dropping the metaphor.
 - Outcome framing: speed with quality comes from hardening the environment (codebase + verification), not from a factory product. Stated as Hechent's ethos in `PHILOSOPHY.md`.
 - **Inverse trust pyramid** (invest base-up): (1) codebase + static/deterministic constraints, (2) runtime and formal verification, (3) thin prose/judgment. Mapped into Hechent's [Where facts come from](../../PHILOSOPHY.md#where-facts-come-from) in Hechent's words — not adopted as a "Poteto Pyramid" brand in product docs.
+- Codebase as agents' primary input; bad patterns and debt reproduce under volume. Maintain clean foundations and guardrails so new changes stay healthy — stated in `PHILOSOPHY.md` without a "gardeners / weeds" product metaphor.
 - Mistake → deterministic check (lint, API that makes the error unrepresentable, design), not another instruction line: already [Encode lessons in structure](../../PHILOSOPHY.md#encode-lessons-in-structure).
+- Nuance → slop: APIs that need rare judgment (her example: `useEffect` in product UI) get banned or redesigned so agents cannot misuse them; folded into the same principle, not a React-specific Hechent rule.
+- Directory structure as context: strict folders plus dependency/lint rules that block cross-imports (her example: electron-renderer vs electron-main, including types) so agents cannot pull the wrong process into the UI; folded into codebase/static constraints, not an Electron-specific Hechent rule.
+- Comments / markdown as escape hatches: agents justify patches there (her example: `setTimeout` / rAF / idle to paper over an architecture clash); comments stale and unenforceable. Hechent **bans justifying code comments** and encodes real constraints as checks ([Encode lessons in structure](../../PHILOSOPHY.md#encode-lessons-in-structure)). pstack's `/no-comments` skill (Comment Sicko + architect) is not copied; ideas only.
 - Rules and skills as temporary bugfixes for model behavior that stronger models absorb: already [Skills expire](../../PHILOSOPHY.md#skills-expire).
 - Programming language choice as part of the agent harness: noted; Hechent does not add a language principle from this.
 - Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers.
 
-**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
+**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments` skill verbatim; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
 
 ## rstack (`michaelshimeles/rstack`)
 

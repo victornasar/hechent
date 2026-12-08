@@ -2,7 +2,7 @@
 
 Every skill in `skills/` follows this convention. Rules marked **(checked)** are enforced by `python3 scripts/check.py`; the rest are enforced in review.
 
-A skill must change what an agent does in a way you could observe in a transcript. If deleting a sentence would not change the agent's behavior, delete it.
+A skill must change what an agent does in a way you could observe in a transcript. If deleting a sentence would not change the agent's behavior, delete it. Skills must not tell agents to leave justifying code comments; bans and constraints become checks in the target repo ([Encode lessons in structure](../PHILOSOPHY.md#encode-lessons-in-structure)).
 
 ## Layout
 
