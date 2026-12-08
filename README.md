@@ -97,7 +97,7 @@ Fully quit and reopen Grok Build, then invoke `/run-ticket` in a new chat. Detai
 
 | Agent | How |
 |---|---|
-| Claude Code | `~/.claude/skills/` or `.claude/skills/` |
+| Claude Code | plugin via `claude plugin install hechent@hechent` |
 | Grok Build | local plugin via `adapters/grok-build/install.sh` → `~/.cursor/plugins/local/hechent` |
 | Other agents that load `SKILL.md` folders | see your agent's docs |
 
