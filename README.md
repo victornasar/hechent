@@ -78,11 +78,14 @@ Each tool you invoke is judged by its first real uses, logged with evidence in `
 
 Each skill is a folder with a `SKILL.md` file.
 
-**Claude Code** — link into personal skills, then start a new session:
+**Claude Code** — install as a plugin, then start a new session:
 
 ```bash
-for s in skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
+claude plugin marketplace add victornasar/hechent
+claude plugin install hechent@hechent
 ```
+
+Skills are then available as `/hechent:run-ticket`, `/hechent:restate`, and so on.
 
 **Grok Build** — run the adapter install (Agents Window + Terminal UI). Linking into `~/.cursor/skills/` alone does not show Hechent in `/`:
 

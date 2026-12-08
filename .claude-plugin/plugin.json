@@ -1,0 +1,12 @@
+{
+  "name": "hechent",
+  "version": "0.1.4",
+  "description": "Leave levers in your repo and take a ticket to a reviewed branch with a re-runnable proof: restate intent, build checks, run the loop.",
+  "author": {
+    "name": "Nasar Issa"
+  },
+  "homepage": "https://github.com/victornasar/hechent",
+  "repository": "https://github.com/victornasar/hechent",
+  "license": "MIT",
+  "keywords": ["hechent", "skills", "verifier", "run-ticket", "proof"]
+}
