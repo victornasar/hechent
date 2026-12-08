@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Thirteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; six have none yet. `assess`, `grill`, and `verify` are frozen and starved: do not extend them; invest in levers and the loop ([ADR 0005 amendment](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)). [The race](evals/race/README.md) is built, deferred, and still decides their fate if run.
+Status: Stage 3. Fourteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; seven have none yet. `assess`, `grill`, and `verify` are frozen and starved: do not extend them; invest in levers and the loop ([ADR 0005 amendment](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)). [The race](evals/race/README.md) is built, deferred, and still decides their fate if run.
 
 ## Layers
 
@@ -49,6 +49,7 @@ Each row stays only while its eval's cut rule holds.
 | Levers | `make-verifier` | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
 | Levers | `maintain-levers` | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
 | Levers | `make-formal-verifier` | user | Written; no use yet | One-command formal check (model/proof/SMT) for a high-cost property tests miss |
+| Levers | `statechart` | user | Written; no use yet | Draw formal results as operator-facing Mermaid + plain bug paths for review |
 | Levers | `bugs-to-tests` | user | 1 use (somali-civ) | Turn fixed bugs from history into tests proven to fail with the fix reverted |
 | Levers | `prose-to-checks` | user | Written; no use yet | Turn enforceable written rules into checks proven on a violation; propose cutting the prose |
 | Levers | `find-invariants` | user | Written; no use yet | Find implicit invariants; prove them with property tests or produce shrunk counterexamples |
@@ -74,6 +75,7 @@ Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnos
 | Verifier | where the repo keeps scripts or tests, behind one entry command | `make-verifier` |
 | Feature map | data next to the verifier (ids, navigation, success criteria) | `make-verifier`, `maintain-levers` |
 | Formal check | model/proof/SMT assets + one entry command | `make-formal-verifier` |
+| Formal chart | Mermaid + report under `.hechent/work/` or a scratch out dir | `statechart` |
 | Agent pointer | one line per lever in `AGENTS.md` | lever skills |
 | Checks and tests | the repo's existing lint, type, and test locations | lever skills |
 | Ready prompt | shown to the user; not written to disk | `restate` |

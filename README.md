@@ -36,6 +36,7 @@ The checks `run-ticket` relies on come from the lever tools: `make-verifier` bui
 | Leave checks behind | [`make-verifier`](skills/make-verifier/SKILL.md) | Feature map + one command that runs your real app and checks every feature, each check seen failing once |
 | | [`maintain-levers`](skills/maintain-levers/SKILL.md) | Keeps that verifier and map honest as the code changes |
 | | [`make-formal-verifier`](skills/make-formal-verifier/SKILL.md) | One-command formal check (model/proof/SMT) where tests do not reach |
+| | [`statechart`](skills/statechart/SKILL.md) | Draws formal results as Mermaid and plain-English bug paths for human review |
 | | [`bugs-to-tests`](skills/bugs-to-tests/SKILL.md) | Turns bugs you've already fixed into tests that fail if the bug comes back |
 | | [`prose-to-checks`](skills/prose-to-checks/SKILL.md) | Turns written rules into checks, then proposes deleting the prose |
 | | [`find-invariants`](skills/find-invariants/SKILL.md) | Finds rules your code silently relies on, then proves them or breaks them |

@@ -79,9 +79,10 @@ Version reviewed: 0.15.48.
 - Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers. Treat as another environment layer, not a default for every feature.
 - **Verification first / majority tokens on proof:** agents claiming "it works" is not evidence; human review inspects artifacts; reusable runtime drivers + feature vocabulary cut re-derivation. Stated in ethos and [Evidence before explanation](../../PHILOSOPHY.md#evidence-before-explanation).
 - Runtime verification skill generator → Hechent `make-verifier` (feature map as data + doctor + one command; not a project-local skill file). Formal verification skill generator → Hechent `make-formal-verifier` (tool chosen by the question; mutation-proven; `find-invariants` first when property tests suffice).
-- Property-based UI testing and user-facing state charts: useful in target repos when a concrete need appears; Hechent does not ship Bombadil or a `statechart` skill until an eval demands it.
+- Property-based UI testing: useful in target repos when a concrete need appears; no Bombadil skill until an eval demands it.
+- Operator-facing charts of formal results (TLA+/Lean → Mermaid, shortest bug paths) → Hechent `statechart`, paired with `make-formal-verifier`. pstack's toolchain scripts are not copied.
 
-**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments`, `create-verification-skill`, `create-formal-verification-skill`, or `statechart` text; a rigid 70% token quota; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
+**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments`, `create-verification-skill`, `create-formal-verification-skill`, or `statechart` scripts/text; a rigid 70% token quota; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
 
 ## rstack (`michaelshimeles/rstack`)
 

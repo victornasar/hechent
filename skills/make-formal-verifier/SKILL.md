@@ -32,7 +32,7 @@ Not for:
 4. **One command.** Wire a reproducible invocation (pinned tool version when possible) that the next agent will actually run on relevant changes. Record covered files/functions and the sync commit. Done when the command finishes in a time short enough to use routinely.
 5. **Prove it can fail.** In a scratch change, break the property in the real code (remove a check, reorder a step). The command must catch it. Drop the scratch change. Done when the break was caught and the tree is back to the prior pass or to reported findings only.
 6. **Point agents at it.** One line in `AGENTS.md`: the command, the property in plain words, and when to run it (changes touching the covered files). Done when the line is exact.
-7. **Report.** Property, tool, bounds, findings in the code's words (counterexample as a short sequence of steps), how to run, what is not covered. Do not weaken the property to make current buggy code pass unless the user asks to change product code.
+7. **Report.** Property, tool, bounds, findings in the code's words (counterexample as a short sequence of steps), how to run, what is not covered. Point the user at `statechart` to draw the model or proof for human review. Do not weaken the property to make current buggy code pass unless the user asks to change product code.
 
 ## Outputs
 
@@ -55,7 +55,7 @@ Not for:
 ## Must not
 
 - Change product code unless the user asks.
-- Copy pstack skill text or `/statechart` command paths into the repo.
+- Copy another pack's formal or chart scripts into the repo.
 - Claim a pass covers the whole system when it covers a model or bound.
 - Leave a check never seen failing.
 - Commit.
