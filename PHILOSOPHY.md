@@ -15,7 +15,7 @@ Invest from the base up. Wider, more deterministic layers first; prose last.
 1. **Codebase and static constraints.** Shape, APIs, types, lints, architecture boundaries, and what the history already says — so illegal states are hard to express and agents copy the right pattern by default. Directory layout is context: put boundaries in the tree and enforce them with import or dependency rules so agents cannot wire the wrong layer to the wrong place. Remove dead and legacy surfaces you do not want copied.
 2. **Runtime and formal verification.** Tests, verifiers that drive the real app, invariants, property checks, and formal tools where they pay — proof of behavior, not explanation of intent.
 3. **Prose.** Rules, skills, prompts, agent reasoning — only for decisions the layers above cannot settle, and only while evals show they help.
-4. **Human review.** Judgment on what still cannot be automated. Spend it there, not on catching what a type checker would have caught.
+4. **Human review.** Judgment on what still cannot be automated. As the base hardens, review shrinks toward inspecting verification artifacts (proof commands, screenshots, recordings, diagrams, formal results) — not line-by-line code reading. Spend it there, not on catching what a type checker would have caught.
 
 This is an allocation of effort, not a ranking of importance. Human review matters most, which is why the base must catch almost everything first.
 
@@ -117,7 +117,7 @@ Every skill is a hypothesis about a gap in the current model. It ships with an e
 
 ### Encode lessons in structure
 
-When the same correction appears twice, make it impossible rather than writing it down again. Preference order: type constraint or lint rule, test, CI check, repository instruction, skill change.
+Every material agent mistake becomes a system improvement, not only a bugfix. Prefer, in one pass: fix the root cause; add a deterministic check that would have failed; change the API or architecture so that class of error is hard or impossible; search for the same pattern elsewhere. Preference order for the lasting control: type constraint or lint rule, test, CI check, repository instruction, skill change. Skip encoding only for true one-offs, with a reason.
 
 Nuance tends to become slop under agent volume. If correct use of an API needs careful judgment humans barely hold, do not leave it in product code with a warning — redesign the API or ban it with a check so the misuse cannot ship. Prose that explains the nuance will be ignored next run.
 
@@ -128,6 +128,7 @@ Nuance tends to become slop under agent volume. If correct use of an API needs c
 
 ### Review the engineering system itself
 
-Each meaningful task is evidence about the environment agents work in. Look at what went wrong and change the environment so the next run starts better.
+Each meaningful task is evidence about the environment agents work in. Look at what went wrong and change the environment so the next run starts better. Done enough times, there is less code to babysit: agents can open and merge most of their own changes because checks and shape already enforce quality, and humans mostly review the proof.
 
-- Not: retrospectives that produce feelings instead of diffs.
+- In practice: after a correction, leave a check or a design change before closing the loop (`reflect`, `bugs-to-tests`, `prose-to-checks`).
+- Not: retrospectives that produce feelings instead of diffs, or fixing the instance and hoping the class never returns.
