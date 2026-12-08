@@ -13,6 +13,9 @@ install_plugin_tree() {
   rm -rf "$dest"
   mkdir -p "$dest/.cursor-plugin" "$dest/skills"
   cp "$root/.cursor-plugin/plugin.json" "$dest/.cursor-plugin/plugin.json"
+  if [ -f "$root/.cursor-plugin/marketplace.json" ]; then
+    cp "$root/.cursor-plugin/marketplace.json" "$dest/.cursor-plugin/marketplace.json"
+  fi
   cp "$root/plugin.json" "$dest/plugin.json"
   cp "$root/adapters/grok-build/README.md" "$dest/README.md"
   if [ -d "$root/assets" ]; then
