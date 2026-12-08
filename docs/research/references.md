@@ -93,18 +93,9 @@ Version reviewed: default branch, 2026-11-25.
 - A heavy screen-recording toolchain as the default evidence path. Hechent's `verify` should use what the harness and project already provide, and say when runtime verification is unavailable.
 - A service layer as the default architecture. Hechent introduces boundaries when the code needs them.
 
-## Docket (`victornasar/docket`)
+## Docket (`victornasar/docket`) — archived 2026-12-07
 
-Version reviewed: commit `5ea3d9e`. Docket is a sibling product, not a source of ideas to absorb. The boundary is [ADR 0004](../adr/0004-docket-separate-optional-trust-layer.md); the handoff is [DOCKET-INTEGRATION.md](../../DOCKET-INTEGRATION.md).
-
-Observations that shaped the integration:
-
-- The Ticket file is already a complete, machine-checked contract (`lint-ticket`, `check-scope`, `check-evidence`), so it can be the handoff format with nothing new invented.
-- Docket has no exemption for trivial changes. Ticket-before-code applies to all code work in an attached repo, so Hechent's one-shot path cannot skip it.
-- Docket requires exact file paths before approval. Hechent's specs avoid paths, so investigation must finish before a Ticket is proposed.
-- Evidence by test title (`tests:`) is verified mechanically against the attested verify log. Hechent should prefer it over prose evidence: it is the more deterministic option.
-- Docket ships capability recipes (code review, diagnosis, domain modeling, TDD, program design, ticket writing) that overlap Hechent's planned skills. Recorded as an open question in DOCKET-INTEGRATION.md.
-- Docket's domain-modeling recipe uses `CONTEXT.md`; Hechent defaults to `GLOSSARY.md`. Both defer to whatever file the repo already has.
+Was a sibling trust product (Ticket, gates, Done). Dissolved under [ADR 0006](../adr/0006-docket-dissolves-on-redundancy.md); GitHub repo archived. Historical influence: prefer mechanical evidence over prose; keep capability separate from any future independent gate. Do not re-absorb Ticket/gates/Done into Hechent.
 
 ## Not yet reviewed
 

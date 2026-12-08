@@ -18,7 +18,7 @@ Each model generation closes more of those gaps, so procedural prose loses value
 3. **New skills are user-invoked by default.** A skill costs context only when someone reaches for it. A skill is model-invoked only when an eval shows that invocation by the model changes an outcome.
 4. **Every skill expires.** Each ships with an eval and a cut rule written before its first run, enforced by `scripts/check.py`. It is re-run when the model changes and deleted when it stops beating the no-skill arm.
 5. **The existing skills go on trial.** `assess`, `grill`, and `verify` stay, frozen, as the rulebook arm of a head-to-head race against levers ([evals/race/](../../evals/race/README.md)). The race's pre-registered rules decide whether they are kept, cut down, or deleted.
-6. **A thin ticket runner is in scope** (the loop group). It runs inside a harness; it is not a daemon or service. Trust stays with Docket ([ADR 0004](0004-docket-separate-optional-trust-layer.md) is unchanged).
+6. **A thin ticket runner is in scope** (the loop group). It runs inside a harness; it is not a daemon or service. Independent Ticket/Done trust is not Hechent's job ([ADR 0006](0006-docket-dissolves-on-redundancy.md)).
 
 ## Why
 
@@ -36,7 +36,7 @@ Each model generation closes more of those gaps, so procedural prose loses value
 
 - **Delete the existing skills now.** Destroys the control for the race and throws away measured gains before anything replaces them.
 - **Keep extending the process** (wayfinder, implement, ship). Adds prose whose value falls with each model.
-- **A standalone factory service.** Docket already holds the trust gates and the ticket format; a runner inside the harness is enough until a measured bottleneck says otherwise.
+- **A standalone runner service.** A runner inside the harness is enough until a measured bottleneck says otherwise.
 
 ## Amendment (2026-12-07)
 

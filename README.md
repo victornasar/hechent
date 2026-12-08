@@ -89,11 +89,11 @@ Tested so far with Claude Code. Grok Build loads the plugin from `~/.cursor/plug
 | Read | For |
 |---|---|
 | [PHILOSOPHY.md](PHILOSOPHY.md) | The principles, and the evidence ladder used to judge any claim |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the pieces fit: the loop, the inventory and each tool's status, Docket |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the pieces fit: the loop, the inventory and each tool's status |
 | [docs/skill-authoring.md](docs/skill-authoring.md) | How a skill is written, evaluated, and cut |
 | [docs/adr/](docs/adr/) | Key design decisions and why they were made |
 | [evals/](evals/) | Each skill's cut rule and use log, and the race |
-| [docs/guide.md](docs/guide.md) | A walkthrough of the older rulebook skills, alone and with Docket |
+| [docs/guide.md](docs/guide.md) | Walkthrough of the older rulebook skills |
 
 ## Contributing
 

@@ -21,7 +21,7 @@ Not for:
 ## Inputs
 
 - The ticket text, or a path or issue number to read it from.
-- A repository with a default branch. If Docket is attached (a `.docket/` directory or Docket rules in `AGENTS.md`), an approved Docket Ticket for this work. Without one, stop: drafting and approval are Docket's process, not this skill's.
+- A repository with a default branch.
 
 ## Procedure
 
@@ -73,4 +73,4 @@ Not for:
 - Report a check as passing without its command and output.
 - Hand back before the review loop has run, or present your own judgment as the review.
 - Ask the user to steer between review rounds; decide within the ticket, and hand back only what is theirs (step 1) or out of scope.
-- Approve, mark done, or claim Docket review of the work. With Docket attached, evidence goes into the Ticket through Docket's own commands.
+- Present the work as Done for the human without the proof report.

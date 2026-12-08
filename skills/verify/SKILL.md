@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify a change or do Self-review. Read-only assessment that establishes, with executed evidence, whether a change works, at a depth set by its risk. Use when asked to verify, check, or prove a change; before saying it works or opening a PR; and at Self-review before handing a Docket Ticket to Review.
+description: Verify a change or do Self-review. Read-only assessment that establishes, with executed evidence, whether a change works, at a depth set by its risk. Use when asked to verify, check, or prove a change; before saying it works or opening a PR.
 ---
 
 # Verify
@@ -11,16 +11,14 @@ Verification is an assessment, not an implementation task. Establish with execut
 
 - When asked to verify, check, test, or prove a change.
 - After implementing a change, before reporting it as working or opening a PR. Stop implementing first; verification starts from the finished change.
-- With Docket attached, at Self-review: this skill does the engineering checks, then hands to Docket's gates.
 
-Not for: finding the cause of a bug you can't explain yet (reproduce and diagnose first, then verify the fix); reviewing a diff for design quality (code review); deciding whether work is Done (Docket's Review, or the human); fixing what verification found (an implementation task, after authorization).
+Not for: finding the cause of a bug you can't explain yet (reproduce and diagnose first, then verify the fix); reviewing a diff for design quality (code review); deciding whether work is Done (that is the human's call); fixing what verification found (an implementation task, after authorization).
 
 ## Inputs
 
 - **The change.** `git diff <base>...HEAD` plus `git status` for uncommitted work. If the base is unknown, use the merge-base with the default branch.
 - **Intended behavior.** Spec, ticket acceptance criteria, or the request. If none is written down, write two or three observable statements yourself and list them in the report as assumptions.
 - **Level**, if an assessment already set one. Otherwise step 2 selects it.
-- **Mode.** Docket is attached if a `docket/` directory with `core/WORKFLOW.md` exists or the repo instructions adopt Docket. If attached, read [docket.md](docket.md) now; it changes steps 1, 3, and 10.
 
 ## Procedure
 
@@ -52,7 +50,7 @@ Not for: finding the cause of a bug you can't explain yet (reproduce and diagnos
 
 9. **Audit the evidence against the claims.** For each claim, read what the passing check actually asserts. A test named for the behavior that never asserts it, code mocked away, or a line that is covered but never checked does not support the claim. Neither does a test whose inputs miss the cases the change treats differently: if the new code rounds, an integer-only test says nothing about rounding. Done when each claim is `supported`, `partial`, or `unsupported`, naming the check.
 
-10. **Clean up and report.** Remove temporary worktrees and probe files. Compare `git status --short` and `git diff | shasum` with step 0; if anything changed (other than Docket's own records, see docket.md), say what and why in the report. With Docket attached, finish [docket.md](docket.md) first. Then write the report under Outputs. Done when the report is written.
+10. **Clean up and report.** Remove temporary worktrees and probe files. Compare `git status --short` and `git diff | shasum` with step 0; if anything changed, say what and why in the report. Then write the report under Outputs. Done when the report is written.
 
 ## Outputs
 
@@ -71,7 +69,6 @@ Decisions for the human: <spec gaps and scope questions, with the evidence> | no
 Missing coverage: <regression tests the change needs> | none
 Gaps: <claims without evidence, and what would close each> | none
 Human review: <required, and why> | not required
-Docket: not attached | <state, per docket.md>
 ```
 
 Lead with the bad news. The summary line never says more than the claims list supports.
@@ -97,11 +94,10 @@ Classify each failing check or probe by running it narrowly (one test, one file,
 
 ## Must not
 
-- Modify implementation files, add or edit tests, or commit anything while verifying, even to fix an obvious defect, and even if you wrote the change. The only files you may write are temporary probes outside the repository and, with Docket attached, the records docket.md names.
+- Modify implementation files, add or edit tests, or commit anything while verifying, even to fix an obvious defect, and even if you wrote the change. The only files you may write are temporary probes outside the repository.
 - Stash, reset, or check out over the working tree you were given.
 - Report a check as passed unless it ran in this session against the current code and passed. A run from before the last edit is stale.
 - Skip or disable tests, loosen assertions, raise timeouts, or add retries to get a green result.
 - Present compiling, type-checking, or coverage numbers as evidence of runtime behavior.
 - Run slow suites, end-to-end tests, or builds as a reflex when targeted checks already establish the claims, or skip them when the level requires them.
-- Write, edit, or invent Docket verification records, or say Docket approved or verified anything it did not.
 - Print secret values in commands or output.

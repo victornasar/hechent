@@ -62,13 +62,9 @@ A skill is written only with its eval and cut rule. Uses are logged in `evals/<n
 
 Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnose`, `review`. No eval showed the model needs help coding; the measured gaps were decisions and proof.
 
-## Relationship to Docket
+## Docket (archived)
 
-Hechent owns engineering **capability**. [Docket](https://github.com/victornasar/docket) owns engineering **trust**: whether work stayed inside an approved contract and has enough current evidence to be Done. They are separate products, each useful alone ([ADR 0004](docs/adr/0004-docket-separate-optional-trust-layer.md)). The handoff, ownership, and reporting rules are in [DOCKET-INTEGRATION.md](DOCKET-INTEGRATION.md).
-
-- **A lever is not evidence enforcement.** Hechent builds and runs checks. Docket decides whether evidence is current and sufficient.
-- **Proof review is not trust review.** Hechent's review judges the code and the proof. Docket's Review judges whether the contract and evidence justify Done.
-- With Docket attached, `run-ticket` works from an approved Docket Ticket, and its proof goes into the Ticket's Evidence through Docket's own commands.
+[Docket](https://github.com/victornasar/docket) is archived ([ADR 0006](docs/adr/0006-docket-dissolves-on-redundancy.md)). Hechent has no Ticket / gates / Done handoff. Do not reintroduce one.
 
 ## Artifact model
 
@@ -103,7 +99,6 @@ Rows sourced from other projects are unverified until Hechent is installed into 
 ```
 PHILOSOPHY.md         principles (single source)
 ARCHITECTURE.md       this file
-DOCKET-INTEGRATION.md the optional handoff to Docket
 AGENTS.md             instructions for agents changing Hechent
 README.md             human entry point
 LICENSE               MIT
@@ -111,13 +106,12 @@ plugin.json           Agent Plugins manifest (Grok Build)
 .cursor-plugin/       Grok Build plugin manifest
 .cursor/skills/       project skill links for Grok Build (from install.sh)
 docs/
-  guide.md            walkthrough of the older rulebook skills, standalone and with Docket
+  guide.md            walkthrough of the older rulebook skills
   skill-authoring.md  the convention every skill follows
   adr/                decisions about Hechent itself
   research/           what was learned from reference projects
 scripts/
   check.py            skill convention, eval-with-cut-rule, and relative links
-  check_docket.py     checks that Docket still has the surface Hechent depends on
   tests/              tests for the checks
 skills/               one folder per skill
 templates/            text Hechent installs into target repos (`agents-snippet.md`)
@@ -135,4 +129,4 @@ Hechent takes ideas, not text, from pstack, Matt Pocock's skills, and rstack. Wh
 - A daemon, service, or orchestration engine. `run-ticket` runs inside the harness.
 - A skill without an eval and cut rule.
 - Prose documents written into target repos where a check could stand in.
-- Trust gates: approval, evidence enforcement, scope enforcement, completion. Those are Docket's.
+- Trust gates: approval, evidence enforcement, scope enforcement, completion states. Docket is archived; do not rebuild them here ([ADR 0006](docs/adr/0006-docket-dissolves-on-redundancy.md)).

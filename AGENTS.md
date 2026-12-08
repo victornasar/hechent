@@ -7,7 +7,6 @@ This repository is Hechent: an engineering methodology for coding agents, made o
 - [PHILOSOPHY.md](PHILOSOPHY.md) before changing any principle or any skill's judgment calls.
 - [ARCHITECTURE.md](ARCHITECTURE.md) before adding, removing, or renaming a skill, artifact, or directory.
 - [docs/skill-authoring.md](docs/skill-authoring.md) before writing or editing anything under `skills/`.
-- [DOCKET-INTEGRATION.md](DOCKET-INTEGRATION.md) before changing anything about tickets, verification, evidence, review, completion, or status reporting.
 - [docs/adr/](docs/adr/) before reversing a structural choice. Reversing one means writing a new ADR that supersedes it.
 
 ## Checks
@@ -17,8 +16,6 @@ python3 scripts/check.py                          # skill convention + relative 
 python3 -m unittest discover -s scripts/tests -q  # tests for the checker
 git diff --check                                  # whitespace
 ```
-
-When a change touches the Docket boundary, or Docket has changed, also run `python3 scripts/check_docket.py <docket-checkout>`.
 
 Run all three before reporting a change as done, and report their actual output. Python 3.9 compatible; standard library only.
 
@@ -31,6 +28,5 @@ Run all three before reporting a change as done, and report their actual output.
 - **Keep ARCHITECTURE.md true.** When a skill, artifact location, or directory changes, update ARCHITECTURE.md in the same change. A stale inventory is a router that lies.
 - **Ideas, not text.** Do not copy text from pstack, Matt Pocock's skills, rstack, or other projects. Note the influence in `docs/research/references.md`.
 - **Plain prose.** No marketing language, filler, or hedging. Every sentence in a skill should change agent behavior.
-- **Capability, not trust.** Hechent does not grow approval gates, evidence enforcement, scope enforcement, or completion states. Those belong to Docket. If a change starts to look like one, stop and check [ADR 0004](docs/adr/0004-docket-separate-optional-trust-layer.md).
-- **Never modify Docket from this repo,** and never copy its templates, rules, or tooling here. Refer to its public surface as listed in DOCKET-INTEGRATION.md.
+- **No Ticket / gates / Done product.** Hechent does not grow approval gates, evidence enforcement, scope enforcement, or completion states ([ADR 0006](docs/adr/0006-docket-dissolves-on-redundancy.md)). Docket is archived; do not reintroduce it or absorb it here.
 - **No commits or pushes unless asked.**

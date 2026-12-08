@@ -2,7 +2,7 @@
 
 Pre-registered before any run. Decides the fate of `assess`, `grill`, and `verify` under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md). Nothing here may change after the first session starts; a change means a new race with a new name.
 
-**Status (2026-12-07):** Deferred. The rulebook skills are starved (frozen, not extended); this race is not scheduled. Prune rules below still apply if it is run ([ADR amendment](../../docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)).
+**Status (2026-12-07):** Deferred — no target. Rulebook skills stay starved. The pinned `somali-civ` checkout was deleted; this race cannot run as written. A new target needs a new race (new name). Prune rules below still apply if a successor runs ([ADR amendment](../../docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)).
 
 ## Question
 

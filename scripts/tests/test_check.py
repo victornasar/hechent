@@ -188,8 +188,8 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any("skill links outside its folder" in e for e in self.errors()))
 
     def test_skill_link_to_sibling_file(self):
-        path = self.write_skill("example", skill_text(body=VALID_BODY + "[d](docket.md)\n"))
-        (path.parent / "docket.md").write_text("# D\n")
+        path = self.write_skill("example", skill_text(body=VALID_BODY + "[d](sidecar.md)\n"))
+        (path.parent / "sidecar.md").write_text("# D\n")
         self.assertEqual(self.errors(), [])
 
     def test_sibling_file_link_outside_folder(self):

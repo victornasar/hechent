@@ -15,8 +15,6 @@ Decide whether a change does what its ticket asks by executing its proof, then j
 Not for:
 
 - A change with no ticket or stated goal: ask what it is meant to do first.
-- Docket's Review: this is an engineering review and never replaces it.
-
 ## Inputs
 
 - The ticket or stated goal.
@@ -63,4 +61,4 @@ Approve only when every expectation is proven and no finding is a defect.
 - Edit the change's files or push to its branch.
 - Approve on reading alone.
 - Count a check as proof without having seen it fail at base.
-- Claim Docket Review, approval, or Done.
+- Claim the change is Done for the human; report the verdict and proof only.
