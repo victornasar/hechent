@@ -1,7 +1,7 @@
 {
   "name": "hechent",
   "displayName": "Hechent",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Leave levers in your repo and take a ticket to a reviewed branch with a re-runnable proof: restate intent, build checks, run the loop.",
   "author": {
     "name": "Nasar Issa"
@@ -9,7 +9,7 @@
   "homepage": "https://github.com/victornasar/hechent",
   "repository": "https://github.com/victornasar/hechent",
   "license": "MIT",
-  "logo": "assets/logo.png",
+  "logo": "https://raw.githubusercontent.com/victornasar/hechent/main/assets/logo.png",
   "keywords": [
     "hechent",
     "skills",
