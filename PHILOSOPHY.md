@@ -1,5 +1,7 @@
 # Philosophy
 
+**Ethos:** ship extremely fast at high quality. Agents already write code quickly; quality holds when the repo makes the right thing the default — types, boundaries, checks, proof you can re-run — not when a human reads every line or steers every step. Judgment (rules, skills, prompts) is the thin residual, eval'd and expired when the model or the environment absorbs it.
+
 Build levers, not rulebooks. A lever is code the agent leaves behind that checks or does the work: a verifier that drives the real app, a lint, a property test. It gets more valuable as models improve. A rulebook is prose the agent rereads on every task, and it gets less valuable as models improve ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)). Spend tokens where they buy something. The more deterministic, the better.
 
 Agents make engineering discipline more important, not less. They produce code faster than a human can check it, so whatever is not checked by a tool is checked by nobody, or by an expensive human at the end.

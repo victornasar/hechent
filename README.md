@@ -1,6 +1,6 @@
 # Hechent
 
-Hechent is a set of tools that leave levers in your repo and take a ticket to a branch with a proof anyone can re-run. You say what you want, an agent does the work without round-by-round steering, and you accept the result without reading every line.
+Ship extremely fast at high quality: leave levers in your repo so agents do the right thing by default, then take a ticket to a branch with a proof anyone can re-run. You say what you want; you accept the result without reading every line or steering round by round.
 
 ## How it works
 
