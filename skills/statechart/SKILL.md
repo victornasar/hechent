@@ -16,7 +16,8 @@ Run the repo's formal check and present it as review artifacts: Mermaid charts i
 Not for:
 
 - Building the formal check itself: use `make-formal-verifier`.
-- Property tests over generated inputs: use `find-invariants`.
+- Re-syncing a drifted formal check: use `maintain-formal-verifier`.
+- Property tests for a bug class: use `bugs-to-tests`.
 - UI journeys without a formal model: use `make-verifier`.
 
 ## Inputs

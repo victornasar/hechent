@@ -49,19 +49,23 @@ Version reviewed: 0.15.48.
 
 **Taken**
 
-- **Skills that generate project-local levers** (`create-verification-skill`, `create-formal-verification-skill`, `maintain-verification-skill`): the skill's output is a verifier for this repo, kept honest by a periodic pass. Basis for `make-verifier` and the planned `maintain-levers` and `find-invariants`.
+- **Skills that generate project-local levers** (`create-verification-skill`, `create-formal-verification-skill`, `maintain-verification-skill`): the skill's output is a verifier for this repo, kept honest by a periodic pass. Basis for `make-verifier` and `maintain-verifier`. Formal maintain pass shaped `maintain-formal-verifier` (drift vs bug; mutation after update).
+- **Blast-radius review** (`blast-radius`): one safety fact proven by running code, evidence ladder. Basis for Hechent `blast-radius` (lever-friendly optional lasting check; not a principle dump).
 - **User-invoked by default**: nearly every pstack skill disables model invocation, so it costs nothing until reached for.
-- **Restating intent and supplying vocabulary** (`in-your-own-words`, `reframe`): basis for `restate`.
+- **Restating intent and supplying vocabulary** (`in-your-own-words`, `reframe`): basis for `restate`. **Sharpen** (deeper not bigger: bar, raw material, methods, external proof) folded into `restate`'s brief rather than a separate skill.
+- **Chat catch-up** (`ketchup`): plain-language wait list since the user's last message. Basis for Hechent `catch-up` (this-chat only; `recall` keeps git/PR state).
+- **Decision trail for unattended work** (`show-me-your-work`): TSV rows with evidence pointers. Basis for Hechent `show-work` (optional artifact; explicitly not Ticket/gates/Done).
 - **Build the lever** and **never block on the human for reversible work**: now principles in `PHILOSOPHY.md`.
 - **Prose audited by blinded ablation** (`no-prose`): basis for the race and for cut rules on every skill.
 - **Parallel candidates, pick and graft** (`arena`): planned `arena`, for decisions the human settles by example.
 - **Mining transcripts for durable lessons routed to concrete edits** (`reflect`): basis for `reflect`, restricted to checks and tests.
 - **Adversaries whose findings survive only when proven by a run** (`interrogate`): basis for `interrogate`.
 - **Reconstructing working context from history and live state** (`recall`): basis for `recall`.
-- **Formal-verification skill generators**: their target (the code where bugs cost most and tests reach least) shaped `find-invariants`, which uses property tests before reaching for a model checker.
+- **Formal-verification skill generators**: their target (the code where bugs cost most and tests reach least) shaped `make-formal-verifier`, with property tests for past bug classes living in `bugs-to-tests` first.
+- **Correct recurring mistakes** (`correct`): architecture/types/lint/test before docs; prove on a past instance. Basis for Hechent `correct` (routes through tier-1 levers; does not edit Hechent skill files).
 - **User-invoked stack help** (`poteto-help`): answer orientation questions, hand one prompt, cite the owning file, and do not start the work. Basis for `hechent-help` (Hechent inventory and setup only; map kept inside the skill folder so relative links stay portable).
 
-**Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`), and the router every worker must read (`poteto-mode`). A help skill the user reaches for is not that router.
+**Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`, `unslop`, `bro`, `technical-writing`), the router every worker must read (`poteto-mode`), explainer stack (`how`, `why`, `teach`), playbook-when-stuck (`figure-it-out`), thin design sketch (`architect` — use `arena` / `shape-types` instead), and `swarm`. A help skill the user reaches for is not that router. Tier-1 architecture ideas from that gap later became lever skills `harden-boundaries`, `ban-patterns`, `shape-types`, `single-path`, `make-idempotent`, `delete-dead`, `isolate-state`, `shrink-surface`, and `one-owner` (checks in the target repo; not copied principle or `/no-comments` text). Tier-4 kept residual judgment thin: sharpen folded into `restate`; `catch-up` and `show-work` added as hypotheses with cut rules.
 
 ### Lauren Tan / AIE talk and follow-up (2026-12-07)
 
@@ -77,9 +81,9 @@ Version reviewed: 0.15.48.
 - Comments / markdown as escape hatches: agents justify patches there (her example: `setTimeout` / rAF / idle to paper over an architecture clash); comments stale and unenforceable. Hechent **bans justifying code comments** and encodes real constraints as checks ([Encode lessons in structure](../../PHILOSOPHY.md#encode-lessons-in-structure)). pstack's `/no-comments` skill (Comment Sicko + architect) is not copied; ideas only.
 - Rules and skills as temporary bugfixes for model behavior that stronger models absorb: already [Skills expire](../../PHILOSOPHY.md#skills-expire).
 - Programming language choice as part of the agent harness: noted; Hechent does not add a language principle from this.
-- Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers. Treat as another environment layer, not a default for every feature.
+- Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: shapes `make-formal-verifier`, preferring property tests (`bugs-to-tests`) before model checkers. Treat as another environment layer, not a default for every feature.
 - **Verification first / majority tokens on proof:** agents claiming "it works" is not evidence; human review inspects artifacts; reusable runtime drivers + feature vocabulary cut re-derivation. Stated in ethos and [Evidence before explanation](../../PHILOSOPHY.md#evidence-before-explanation).
-- Runtime verification skill generator → Hechent `make-verifier` (feature map as data + doctor + one command; not a project-local skill file). Formal verification skill generator → Hechent `make-formal-verifier` (tool chosen by the question; mutation-proven; `find-invariants` first when property tests suffice).
+- Runtime verification skill generator → Hechent `make-verifier` (feature map as data + doctor + one command; not a project-local skill file). Formal verification skill generator → Hechent `make-formal-verifier` (tool chosen by the question; mutation-proven; property tests first when they suffice).
 - Property-based UI testing: useful in target repos when a concrete need appears; no Bombadil skill until an eval demands it.
 - Operator-facing charts of formal results (TLA+/Lean → Mermaid, shortest bug paths) → Hechent `statechart`, paired with `make-formal-verifier`. pstack's toolchain scripts are not copied.
 

@@ -17,7 +17,7 @@ Not for:
 
 - Checking one change once: run it directly.
 - Unit test coverage of internal functions: that is ordinary test work.
-- Exhaustive properties / model checking: use `find-invariants` or `make-formal-verifier`.
+- Exhaustive properties / model checking: use `make-formal-verifier` (or a property test via `bugs-to-tests` when a past bug class is enough).
 
 ## Inputs
 

@@ -6,18 +6,18 @@ disable-model-invocation: true
 
 # Make formal verifier
 
-Leave the repository with one cheap, re-runnable command that checks a property in a stated scope (every ordering in a model, every input up to a bound, or a proof) for the code where a bug costs the most and ordinary tests reach the least. This is Hechent's formal lever (same job as pstack's create-formal-verification-skill; leave a command in the repo, not a copied skill file). Prefer `find-invariants` (property tests) first when generated inputs on real entry points are enough.
+Leave the repository with one cheap, re-runnable command that checks a property in a stated scope (every ordering in a model, every input up to a bound, or a proof) for the code where a bug costs the most and ordinary tests reach the least. This is Hechent's formal lever (same job as pstack's create-formal-verification-skill; leave a command in the repo, not a copied skill file). Prefer a property test in the repo's suite (`bugs-to-tests` when the class came from a past bug) when generated inputs on real entry points are enough.
 
 ## When to use
 
 - The user asks for formal verification, model checking, a proof, create-formal-verification-skill, or to harden concurrency, retries, state machines, parsers, or unsafe code beyond tests.
-- `find-invariants` cannot reach the case (bad event order across systems, unbounded claim, algorithm that needs a proof).
+- Property tests cannot reach the case (bad event order across systems, unbounded claim, algorithm that needs a proof).
 
 Not for:
 
 - UI journeys and "does the page work": use `make-verifier`.
-- Ordinary example regressions: use `bugs-to-tests`.
-- Property tests over generated inputs when that is enough: use `find-invariants`.
+- Ordinary example regressions or property tests for a known bug class: use `bugs-to-tests`.
+- An existing formal check that may have drifted after merges: use `maintain-formal-verifier`.
 
 ## Inputs
 
@@ -27,7 +27,7 @@ Not for:
 ## Procedure
 
 1. **Choose the target from the code.** Find a promise where a break hurts and tests miss the case. Prefer the strongest such target, not the easiest to verify. Done when the property is one plain sentence of harm and one of the claim, each with `file:line`.
-2. **Let the question choose the tool.** Bad order of steps → model checker over a small model (TLA+ is the usual default for that, any language). Code behavior for every input in a bound (memory, overflow, structure invariant) → a verifier on the code or SMT. Must hold at every size → proof assistant (e.g. Lean) when needed. If no tool fits the language, say so and fall back to `find-invariants` on real entry points rather than a hand-wavy model of the function. Prefer what developers can install and rerun. Done when the tool and reason are named.
+2. **Let the question choose the tool.** Bad order of steps → model checker over a small model (TLA+ is the usual default for that, any language). Code behavior for every input in a bound (memory, overflow, structure invariant) → a verifier on the code or SMT. Must hold at every size → proof assistant (e.g. Lean) when needed. If no tool fits the language, say so and fall back to property tests on real entry points in the existing suite rather than a hand-wavy model of the function. Prefer what developers can install and rerun. Done when the tool and reason are named.
 3. **Build the check true to the code.** Model or proof steps match indivisible steps in the code; names come from this repo; every piece points at openable code. State bounds and assumptions. Done when a reviewer can open the covered files and see the same steps.
 4. **One command.** Wire a reproducible invocation (pinned tool version when possible) that the next agent will actually run on relevant changes. Record covered files/functions and the sync commit. Done when the command finishes in a time short enough to use routinely.
 5. **Prove it can fail.** In a scratch change, break the property in the real code (remove a check, reorder a step). The command must catch it. Drop the scratch change. Done when the break was caught and the tree is back to the prior pass or to reported findings only.

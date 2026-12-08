@@ -1,0 +1,15 @@
+# single-path eval
+
+Field eval for a user-invoked skill ([docs/skill-authoring.md](../../docs/skill-authoring.md#eval-and-cut-rule)). Written before the first use.
+
+## What a use must produce
+
+One dual path collapsed: callers on the new API, old API removed or unreachable, and a check that fails when the legacy path is invoked or imported. Evidence: failing violation run and passing clean gates.
+
+## Cut rule
+
+Keep `single-path` only if at least two of its first three real uses produce what is described above, each with evidence in the use log. Delete it if fewer do, or if it goes unused for 90 days after its first use. Re-run the three-use check when the model changes.
+
+## Use log
+
+None yet.

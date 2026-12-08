@@ -1,17 +1,15 @@
 # find-invariants eval
 
-Field eval for a user-invoked skill ([docs/skill-authoring.md](../../docs/skill-authoring.md#eval-and-cut-rule)). Written before the first use.
+**History only.** The `find-invariants` skill was deleted (unused; property-test work folds into `bugs-to-tests` for bug classes and `make-formal-verifier` when tests cannot reach). Recurring agent mistakes that need encoding use `correct` / `reflect`.
 
 ## What a use must produce
 
-At least one property kept in the suite after passing a large run, or one counterexample the user confirms is a bug.
-
-Record invariants found, proven, broken, and rewritten per use.
+(Historical.) At least one property proven over generated inputs or a shrunk counterexample, with the property kept in the suite when proven.
 
 ## Cut rule
 
-Keep `find-invariants` only if at least two of its first three real uses produce what is described above, each with its evidence recorded in the use log. Delete it if fewer do, or if it goes unused for 90 days after its first use. Re-run the three-use check when the model changes.
+**Enacted:** skill deleted before field uses accrued. Inventory no longer includes `find-invariants`.
 
 ## Use log
 
-None yet.
+None. Deleted without field uses.

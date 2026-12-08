@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Fifteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; eight have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
+Status: Stage 3. Twenty-four user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; seventeen have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
 
 ## Layers
 
@@ -25,7 +25,7 @@ loop:    run-ticket              →  branch + proof, in its own worktree
            proof first, seen failing; root-cause fix; all gates
            proof-review in a fresh context, fix, repeat (≤ 3 rounds)
            out-of-scope findings → follow-up tickets
-levers:  make-verifier, maintain-levers, bugs-to-tests, …
+levers:  make-verifier, maintain-verifier, bugs-to-tests, …
                                  →  the checks run-ticket and proof-review rely on
 human:   accept on the proof     →  inspect verification artifacts, not every line
 ```
@@ -42,25 +42,38 @@ Each row stays only while its eval's cut rule holds.
 
 | Group | Skill | Invocation | Status | Job |
 |---|---|---|---|---|
-| Intent | `restate` | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms and unconsidered points; produce a ready prompt |
+| Intent | `restate` | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms, bar/raw-start/proof, and unconsidered points; produce a ready prompt |
 | Intent | `interrogate` | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
 | Intent | `arena` | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
+| Intent | `catch-up` | user | Written; no use yet | Catch the user up on this chat since their last message; list waits with recommended picks |
 | Intent | `hechent-help` | user | Written; no use yet | Answer questions about Hechent and route to the skill or setup step that owns the answer |
+| Levers | `harden-boundaries` | user | Written; no use yet | Encode layer/folder import direction as a check that fails on illegal cross-wiring |
+| Levers | `ban-patterns` | user | Written; no use yet | Ban escape-hatch APIs/workarounds as checks; delete justifying comments |
+| Levers | `shape-types` | user | Written; no use yet | At a domain boundary, make illegal states unrepresentable; prove a bad value fails |
+| Levers | `single-path` | user | Written; no use yet | Migrate callers to one API, delete the legacy path, check fails if it returns |
+| Levers | `make-idempotent` | user | Written; no use yet | Make a state-changing op safe under retry; prove double-run |
+| Levers | `delete-dead` | user | Written; no use yet | Remove or quarantine dead surfaces agents copy; stay-dead check when useful |
+| Levers | `isolate-state` | user | Written; no use yet | Split shared mutable surfaces so concurrent writers do not clobber; ban check |
+| Levers | `shrink-surface` | user | Written; no use yet | Collapse live one-caller wrappers and over-wide exports; stay-shrunk check |
+| Levers | `one-owner` | user | Written; no use yet | Single write owner for a state concept; fail if writes scatter |
 | Levers | `make-verifier` | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
-| Levers | `maintain-levers` | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
+| Levers | `maintain-verifier` | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
 | Levers | `make-formal-verifier` | user | Written; no use yet | One-command formal check (model/proof/SMT) for a high-cost property tests miss |
+| Levers | `maintain-formal-verifier` | user | Written; no use yet | Re-sync formal check with code after merges; label drift vs bug; mutation-prove updates |
 | Levers | `statechart` | user | Written; no use yet | Draw formal results as operator-facing Mermaid + plain bug paths for review |
 | Levers | `bugs-to-tests` | user | 1 use (somali-civ) | Turn fixed bugs from history into tests proven to fail with the fix reverted |
 | Levers | `prose-to-checks` | user | Written; no use yet | Turn enforceable written rules into checks proven on a violation; propose cutting the prose |
-| Levers | `find-invariants` | user | Written; no use yet | Find implicit invariants; prove them with property tests or produce shrunk counterexamples |
 | Loop | `run-ticket` | user | 2 uses (somali-civ); the second unassisted, approved by its own review loop | Take a ticket to a branch plus re-runnable proof: checks first, root-cause fix, all gates, its own proof-review loop |
 | Loop | `proof-review` | user | 4 uses (somali-civ) | Fresh context: re-run the proof, confirm checks fail at base, break the change, then read the diff |
-| Loop | `reflect` | user | 1 use (this repo) | Turn a session's mistakes into checks proven on the recreated mistake |
+| Loop | `blast-radius` | user | Written; no use yet | Name the one safety fact for a change and prove it by running code; report uncleared risks |
+| Loop | `reflect` | user | 1 use (this repo) | Turn this session's mistakes into checks; hand recurring ones to `correct` |
+| Loop | `correct` | user | Written; no use yet | Make recurring agent mistakes impossible via tier-1 levers / types / lint / test |
+| Loop | `show-work` | user | Written; no use yet | Decision trail (one row per material choice with evidence pointers) for long/unattended runs; not a gate |
 | Loop | `recall` | user | 1 use, awaiting the user's confirmation | Rebuild where the user left off from git, worktrees, pull requests, and session history |
 
 A skill is written only with its eval and cut rule. Uses are logged in `evals/<name>/README.md`.
 
-Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnose`, `review`. Deleted under [ADR 0007](docs/adr/0007-delete-rulebook-skills.md): `assess`, `grill`, `verify`. No eval showed the model needs help coding; the measured gaps were decisions and proof.
+Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnose`, `review`. Deleted under [ADR 0007](docs/adr/0007-delete-rulebook-skills.md): `assess`, `grill`, `verify`. Deleted unused: `find-invariants` (property-test job folded into `bugs-to-tests` / `make-formal-verifier`). No eval showed the model needs help coding; the measured gaps were decisions and proof.
 
 ## Docket (archived)
 
@@ -70,15 +83,25 @@ Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnos
 
 | Artifact | Location in target repo | Written by |
 |---|---|---|
+| Boundary check | repo lint/CI or a small script; layer map beside it | `harden-boundaries` |
+| Pattern ban | lint rule or check; failure text names the allowed path | `ban-patterns` |
+| Domain types | types/parsers at the boundary in source | `shape-types` |
+| Single-path ban | lint/test forbidding the deleted legacy API | `single-path` |
+| Idempotent proof | test that double-runs the operation | `make-idempotent` |
+| Stay-dead check | lint/test if a removed surface returns | `delete-dead` |
+| Isolated write layout | per-actor paths/keys plus ban on shared writers | `isolate-state` |
+| Stay-shrunk check | lint/test if deleted wrapper or banned barrel returns | `shrink-surface` |
+| Write-owner ban | lint/visibility so only the owner mutates a concept | `one-owner` |
 | Verifier | where the repo keeps scripts or tests, behind one entry command | `make-verifier` |
-| Feature map | data next to the verifier (ids, navigation, success criteria) | `make-verifier`, `maintain-levers` |
-| Formal check | model/proof/SMT assets + one entry command | `make-formal-verifier` |
+| Feature map | data next to the verifier (ids, navigation, success criteria) | `make-verifier`, `maintain-verifier` |
+| Formal check | model/proof/SMT assets + one entry command | `make-formal-verifier`, `maintain-formal-verifier` |
 | Formal chart | Mermaid + report under `.hechent/work/` or a scratch out dir | `statechart` |
 | Agent pointer | one line per lever in `AGENTS.md` | lever skills |
 | Checks and tests | the repo's existing lint, type, and test locations | lever skills |
 | Ready prompt | shown to the user; not written to disk | `restate` |
+| Decision log | `.hechent/decision-log.tsv` (or path in `AGENTS.md`); TSV rows, not a gate | `show-work` |
 
-Artifacts are code or a single pointer line. Hechent writes no prose documents into target repos ([ADR 0003](docs/adr/0003-local-markdown-artifacts.md) still governs the format of any local work file a planned skill needs). Where a repo has a convention, Hechent uses it.
+Artifacts are code, a single pointer line, or the optional decision log. Hechent writes no Ticket / gates / Done prose into target repos ([ADR 0006](docs/adr/0006-docket-dissolves-on-redundancy.md)). [ADR 0003](docs/adr/0003-local-markdown-artifacts.md) still governs local work-file format. Where a repo has a convention, Hechent uses it.
 
 ## Orchestration
 

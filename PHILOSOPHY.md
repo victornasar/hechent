@@ -131,5 +131,5 @@ Nuance tends to become slop under agent volume. If correct use of an API needs c
 
 Each meaningful task is evidence about the environment agents work in. Look at what went wrong and change the environment so the next run starts better. Done enough times, there is less code to babysit: agents can open and merge most of their own changes because checks and shape already enforce quality, and humans mostly review the proof.
 
-- In practice: after a correction, leave a check or a design change before closing the loop (`reflect`, `bugs-to-tests`, `prose-to-checks`).
+- In practice: after a correction, leave a check or a design change before closing the loop (`correct`, `reflect`, `bugs-to-tests`, `prose-to-checks`, and the tier-1 levers).
 - Not: retrospectives that produce feelings instead of diffs, or fixing the instance and hoping the class never returns.

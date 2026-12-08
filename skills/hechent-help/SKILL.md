@@ -46,7 +46,7 @@ Not for:
 - Grok Build: run `./adapters/grok-build/install.sh` from a Hechent checkout. Linking into `~/.cursor/skills/` alone is not enough. Fully quit and reopen Grok Build, then use a new chat.
 - Details live in the repo `README.md` and `adapters/grok-build/`.
 
-If they have no app verifier and the question is about proving a change works, mention `make-verifier` once. If the question is a race, invariant, or other case tests miss, mention `make-formal-verifier` (and `find-invariants` when property tests may be enough).
+If they have no app verifier and the question is about proving a change works, mention `make-verifier` once. If the question is a race or other case tests miss, mention `make-formal-verifier`. If agents keep repeating the same mistakes, mention `correct` (or `reflect` for one session).
 
 ### Start a ticket
 
@@ -62,8 +62,12 @@ Read [map.md](map.md) and recommend one skill. Default for real product work is 
 |---|---|
 | Slash skills missing after install | Grok Build: re-run `install.sh`, fully quit and reopen, new chat. Claude Code: confirm the symlink under `~/.claude/skills/` |
 | Agent claimed success from a green build | Ask for the real command, flow, or stored value. Prefer a verifier from `make-verifier` |
-| Verifier or feature map stale after app changes | `maintain-levers` |
-| Formal check drifted after the code it covers changed | Re-run the formal entry command; if the property still matters, repair with `make-formal-verifier` or present failures with `statechart` |
+| Verifier or feature map stale after app changes | `maintain-verifier` |
+| Formal check drifted after the code it covers changed | `maintain-formal-verifier`; present open bugs with `statechart` if useful |
+| What else could this small/risky diff break | `blast-radius` |
+| Catch up on this chat / what waits on me here | `catch-up` |
+| Where did I leave off across branches and PRs | `recall` |
+| Leave an audit trail for a long unattended run | `show-work` |
 | Same agent mistake keeps returning | `reflect` to leave a check, not advice |
 | Lost track of unfinished work | `recall` |
 

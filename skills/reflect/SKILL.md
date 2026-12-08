@@ -1,53 +1,57 @@
 ---
 name: reflect
-description: Go back over a finished session or task, find where the agent went wrong or the user had to correct it, and turn each recurring or costly mistake into a check, test, or verifier case that would have caught it, adding prose only when nothing executable can. Use when the user says reflect, asks what went wrong, or asks to learn from a session.
+description: "After one finished session, turn that session's mistakes into checks proven on a recreation of the mistake. Use when the user says reflect or asks to learn from this session—not for repo-wide recurring mistakes (use correct)."
 disable-model-invocation: true
 ---
 
 # Reflect
 
-Change the repository so the mistakes of the last session cannot happen silently again, by encoding each one as a check rather than as advice.
+Encode **this session's** mistakes as checks in the target repo so the same failure cannot pass silently next time. For mistakes that already recur across sessions or PRs, stop listing them here and use `correct`.
 
 ## When to use
 
-- The user says reflect, asks for a retrospective, or asks to learn from a session, ticket, or incident.
+- The user says reflect, asks for a retrospective on **this** session, ticket, or incident transcript.
 
 Not for:
 
+- Recurring mistakes across many sessions or the whole repo: use `correct`.
 - Fixing the product bug a mistake caused: use `run-ticket`.
-- Changing a Hechent skill itself: that needs an observed failure recorded in Hechent's own evals.
+- Bulk AGENTS.md → checks: use `prose-to-checks`.
+- Changing a Hechent skill itself: needs an observed failure in Hechent's own evals.
 
 ## Inputs
 
-- The session to review: the current conversation, or a transcript path, or a branch and its history.
+- The session to review: the current conversation, a transcript path, or a branch and its history for this task.
 - The repository the session worked on.
 
 ## Procedure
 
-1. **List the mistakes.** Go through the session for: corrections from the user, reverted or rewritten work, checks that failed after a claim of success, retries of the same failing approach, facts the agent asked for that the repo answered, and decisions the agent made that were the user's. Done when each mistake is one sentence with where it happened.
-2. **Find the cause of each.** Name what was missing that let it happen: a check that did not exist, a check that existed but was not run, a check that ran but could not fail, a convention nowhere written, or missing information. Done when each mistake has one cause.
-3. **Choose the lever.** In order of preference: a type constraint; a lint rule; a test; a verifier check; a step wired into an existing command; and only if none can catch it, one line in `AGENTS.md`. Done when each mistake has a lever, or is marked one-off (not worth encoding) with the reason.
-4. **Build each lever.** Implement it in the repo's existing tooling. Done when it runs in the normal command.
-5. **Prove each lever.** Recreate the mistake in a scratch copy (the bad edit, the missing call, the wrong value) and run the lever. Done when it fails on the mistake and passes on the clean tree.
-6. **Run the gates.** Done when the repo's typecheck, lint, test, and verify commands pass, or fail only as they did before.
+1. **List the mistakes.** From this session only: user corrections, reverted work, checks that failed after a success claim, retries of the same bad approach, facts asked that the repo answered, decisions the agent took that were the user's. Done when each is one sentence with where it happened.
+2. **Split recurring vs session-local.** If the same mistake already happened before this session (user says so, or prior PRs/reflect logs show it), move it to a **hand off to `correct`** list and do not invent a one-off check here. Done when each item is session-local or handed off.
+3. **Find the cause of each session-local mistake.** Missing check, check not run, check that could not fail, unwritten convention, or missing info. Done when each has one cause.
+4. **Choose the lever.** Prefer: type; lint; test; verifier case; step in an existing command; else one `AGENTS.md` line. If a tier-1 skill owns the job (`ban-patterns`, `harden-boundaries`, …), invoke that skill instead of hand-rolling. Done when each has a lever or is marked one-off with reason.
+5. **Build and prove.** Implement in existing tooling. Recreate the mistake in a scratch copy; the lever must fail on it and pass on the clean tree. Done when every kept lever is proven.
+6. **Run the gates.** Done when typecheck, lint, test, and verify pass, or fail only as before.
+7. **Hand off.** If the hand-off list is non-empty, tell the user to run `correct` (or run it if they asked to continue). Done when the list is empty or handed off clearly.
 
 ## Outputs
 
-- The new checks, and any `AGENTS.md` lines (one line each).
-- A table: mistake, cause, lever, how the lever was proven.
-- One-off mistakes with the reason they were not encoded.
+- New checks / skill outputs for session-local mistakes.
+- Table: mistake, cause, lever, proof.
+- One-offs with reasons; hand-off list for `correct`.
 
 ## Stop conditions
 
-- The session shows no mistakes: say so and stop; do not invent lessons.
+- No mistakes in the session: say so and stop.
+- Every mistake is recurring: produce only the hand-off list and stop (or continue into `correct` if asked).
 
 ## Failure handling
 
-- A lever cannot be made to fail on the recreated mistake: it does not catch it. Fix or drop it.
-- The cause is in the harness or a tool outside the repo: report it; do not work around it in the repo.
+- Lever cannot fail on the recreated mistake: fix or drop it.
+- Cause is outside the repo (harness): report it; do not fake a repo check.
 
 ## Must not
 
 - Write a paragraph of advice where a check could stand.
-- Add an `AGENTS.md` line for a mistake an existing check already catches.
+- Encode a clearly recurring cross-session mistake only in this skill—use `correct`.
 - Commit.

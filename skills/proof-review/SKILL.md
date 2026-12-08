@@ -14,7 +14,9 @@ Decide whether a change does what its ticket asks by executing its proof, then j
 
 Not for:
 
+- What a change could break outside the diff when there is not yet a proof suite: use `blast-radius`.
 - A change with no ticket or stated goal: ask what it is meant to do first.
+
 ## Inputs
 
 - The ticket or stated goal.

@@ -24,7 +24,7 @@ run-ticket     ticket → branch + re-runnable proof
 you            accept or reject the result
 ```
 
-The checks `run-ticket` relies on come from the lever tools: `make-verifier` builds them once, `maintain-levers` keeps them honest, and `bugs-to-tests` turns past fixes into guards. You step in at two points only: saying what you want and accepting the result. When a reversible choice is yours, `arena` builds the options and you pick by looking.
+The checks `run-ticket` relies on come from the lever tools: `make-verifier` builds them once, `maintain-verifier` keeps them honest, and `bugs-to-tests` turns past fixes into guards. You step in at two points only: saying what you want and accepting the result. When a reversible choice is yours, `arena` builds the options and you pick by looking.
 
 ## The tools
 
@@ -33,17 +33,30 @@ The checks `run-ticket` relies on come from the lever tools: `make-verifier` bui
 | Say what you want | [`restate`](skills/restate/SKILL.md) | Says your goal back, grounded in your code, with the expert terms and what you haven't considered, and writes a prompt ready to hand off |
 | | [`interrogate`](skills/interrogate/SKILL.md) | Independent attackers try to break a plan or change. Only findings they prove by running something count |
 | | [`arena`](skills/arena/SKILL.md) | Builds two to four working versions so you choose by looking instead of specifying |
+| | [`catch-up`](skills/catch-up/SKILL.md) | Catches you up on this chat since your last message; lists waits with a recommended pick |
 | | [`hechent-help`](skills/hechent-help/SKILL.md) | Answers questions about Hechent and points at the skill or setup step that owns the answer |
-| Leave checks behind | [`make-verifier`](skills/make-verifier/SKILL.md) | Feature map + one command that runs your real app and checks every feature, each check seen failing once |
-| | [`maintain-levers`](skills/maintain-levers/SKILL.md) | Keeps that verifier and map honest as the code changes |
+| Leave checks behind | [`harden-boundaries`](skills/harden-boundaries/SKILL.md) | Locks layer/folder boundaries so illegal imports fail in CI |
+| | [`ban-patterns`](skills/ban-patterns/SKILL.md) | Bans escape-hatch APIs and workarounds as checks; deletes justifying comments |
+| | [`shape-types`](skills/shape-types/SKILL.md) | Makes illegal domain states unrepresentable at a boundary, with a proven failure |
+| | [`single-path`](skills/single-path/SKILL.md) | Migrates to one API, deletes the legacy path, fails if it returns |
+| | [`make-idempotent`](skills/make-idempotent/SKILL.md) | Makes a command safe under retry; proves double-run |
+| | [`delete-dead`](skills/delete-dead/SKILL.md) | Removes dead surfaces agents copy; optional stay-dead check |
+| | [`isolate-state`](skills/isolate-state/SKILL.md) | Splits shared mutable state so concurrent writers stop clobbering |
+| | [`shrink-surface`](skills/shrink-surface/SKILL.md) | Collapses live wrappers and over-wide exports |
+| | [`one-owner`](skills/one-owner/SKILL.md) | One write owner per state concept; fails if writes scatter |
+| | [`make-verifier`](skills/make-verifier/SKILL.md) | Feature map + one command that runs your real app and checks every feature, each check seen failing once |
+| | [`maintain-verifier`](skills/maintain-verifier/SKILL.md) | Keeps that verifier and map honest as the code changes |
 | | [`make-formal-verifier`](skills/make-formal-verifier/SKILL.md) | One-command formal check (model/proof/SMT) where tests do not reach |
+| | [`maintain-formal-verifier`](skills/maintain-formal-verifier/SKILL.md) | Re-syncs that formal check after merges; labels drift vs bug |
 | | [`statechart`](skills/statechart/SKILL.md) | Draws formal results as Mermaid and plain-English bug paths for human review |
 | | [`bugs-to-tests`](skills/bugs-to-tests/SKILL.md) | Turns bugs you've already fixed into tests that fail if the bug comes back |
 | | [`prose-to-checks`](skills/prose-to-checks/SKILL.md) | Turns written rules into checks, then proposes deleting the prose |
-| | [`find-invariants`](skills/find-invariants/SKILL.md) | Finds rules your code silently relies on, then proves them or breaks them |
 | Get tickets done | [`run-ticket`](skills/run-ticket/SKILL.md) | Ticket in; branch plus re-runnable proof out, reviewed by its own loop |
 | | [`proof-review`](skills/proof-review/SKILL.md) | Reviews by re-running the proof and breaking the change, then reads the code |
-| | [`reflect`](skills/reflect/SKILL.md) | Turns what went wrong in a session into checks, not advice |
+| | [`blast-radius`](skills/blast-radius/SKILL.md) | Names the one safety fact for a change and proves it by running code |
+| | [`reflect`](skills/reflect/SKILL.md) | Turns this session's mistakes into checks; hands recurring ones to `correct` |
+| | [`correct`](skills/correct/SKILL.md) | Stops recurring agent mistakes with structure (levers, types, lint, test) |
+| | [`show-work`](skills/show-work/SKILL.md) | Decision trail for long or unattended runs (evidence pointers, not a gate) |
 | | [`recall`](skills/recall/SKILL.md) | "Where did I leave off?" from git, worktrees, and pull requests |
 
 The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)). Their evals and the abandoned [race](evals/race/README.md) remain as history only.
@@ -54,11 +67,11 @@ Each tool you invoke is judged by its first real uses, logged with evidence in `
 
 - `make-verifier` left an 11-check verifier and surfaced a real chart bug while it was being built.
 - `proof-review`, in a fresh session, found that two of those checks passed with their feature broken. The fix went into the skills: break the effect, not the trigger.
-- `maintain-levers` took the verifier from 11 to 26 checks; all 37 deliberate breaks were caught.
+- `maintain-verifier` took the verifier from 11 to 26 checks; all 37 deliberate breaks were caught.
 - `run-ticket` fixed the chart bug unassisted. Its own review loop approved it after two rounds, for $2.28.
 - `bugs-to-tests` turned past fixes into tests proven to fail with each fix reverted.
 
-`restate`, `interrogate`, `arena`, `hechent-help`, `prose-to-checks`, `make-formal-verifier`, `statechart`, and `find-invariants` have no real use yet. They stay under their cut rules until they do.
+`restate`, `interrogate`, `arena`, `catch-up`, `hechent-help`, `harden-boundaries`, `ban-patterns`, `shape-types`, `single-path`, `make-idempotent`, `delete-dead`, `isolate-state`, `shrink-surface`, `one-owner`, `prose-to-checks`, `make-formal-verifier`, `maintain-formal-verifier`, `statechart`, `blast-radius`, `show-work`, and `correct` have no real use yet. They stay under their cut rules until they do.
 
 ## Install
 

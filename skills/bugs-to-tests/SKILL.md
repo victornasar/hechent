@@ -11,11 +11,13 @@ Make every bug the repository has already fixed impossible to reintroduce silent
 ## When to use
 
 - The user asks to turn fixed bugs into tests, or to protect past fixes from regressing.
+- A class of past bugs should become a property test over generated inputs (not only one example).
 
 Not for:
 
 - A bug that is still open: fix it with `run-ticket`.
 - General coverage work unrelated to known bugs.
+- Model checking or proofs beyond generated inputs: use `make-formal-verifier`.
 
 ## Inputs
 

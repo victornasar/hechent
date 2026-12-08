@@ -10,11 +10,11 @@ Prefer the lever and loop tools in the [README](../README.md). The old rulebook 
 ## The loop
 
 1. **`restate`** when the goal is fuzzy — grounded brief and a ready prompt.
-2. **`make-verifier`** (once) and **`maintain-levers`** so the repo has a re-runnable proof command.
+2. **Tier-1 levers** when the wrong code is still easy to write: `harden-boundaries`, `ban-patterns`, `shape-types`, `single-path`, `make-idempotent`, `delete-dead`, `isolate-state`, `shrink-surface`, `one-owner`. Then **`make-verifier`** (once) and **`maintain-verifier`** so the repo has a re-runnable proof command. Use **`blast-radius`** when a small or shared-surface diff needs one proven safety fact. Use **`make-formal-verifier`** / **`maintain-formal-verifier`** where races or invariants outrun tests.
 3. **`run-ticket`** — ticket in; branch plus proof out, with its own `proof-review` loop.
 4. You accept or reject on the proof artifacts.
 
-For reversible choices that are yours, use **`arena`**. For attacks that must be proven by a run, use **`interrogate`**.
+For reversible choices that are yours, use **`arena`**. For attacks that must be proven by a run, use **`interrogate`**. After a long turn in chat, **`catch-up`**; across branches and PRs, **`recall`**. For a multi-phase run you will review later, **`show-work`** (optional trail, not a gate).
 
 ## Docket
 

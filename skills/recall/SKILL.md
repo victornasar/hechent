@@ -14,6 +14,7 @@ Give the user an accurate, short picture of their unfinished work, built from ev
 
 Not for:
 
+- What changed in this chat since their last message, or waits in-thread: use `catch-up`.
 - Planning new work: use `restate`.
 - Status reports for other people: this brief is for the user.
 

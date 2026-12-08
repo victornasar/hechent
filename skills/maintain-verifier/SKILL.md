@@ -1,10 +1,10 @@
 ---
-name: maintain-levers
+name: maintain-verifier
 description: "Re-check a repository's verifier and checks against its current code: add checks for features that have none, remove checks for features that are gone, and repair checks that no longer fail when their feature breaks. Use when asked to audit or refresh a verifier or test harness, or after a stretch of feature work."
 disable-model-invocation: true
 ---
 
-# Maintain levers
+# Maintain verifier
 
 Keep a repository's verifier and checks honest as the code moves: every current feature covered, no check for a removed feature, every check still able to fail.
 
@@ -16,6 +16,7 @@ Keep a repository's verifier and checks honest as the code moves: every current 
 Not for:
 
 - A repository with no verifier: use `make-verifier`.
+- An existing formal (model/proof/SMT) check that may have drifted: use `maintain-formal-verifier`.
 - Fixing product bugs the checks reveal: report them; fix with `run-ticket`.
 
 ## Inputs
