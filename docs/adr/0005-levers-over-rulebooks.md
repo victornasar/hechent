@@ -17,7 +17,7 @@ Each model generation closes more of those gaps, so procedural prose loses value
 2. **Three groups of skills:** intent (help the human say what they want), levers (build and maintain the repo's checks), and loop (run a ticket to a diff plus a re-runnable proof). The inventory is in [ARCHITECTURE.md](../../ARCHITECTURE.md).
 3. **New skills are user-invoked by default.** A skill costs context only when someone reaches for it. A skill is model-invoked only when an eval shows that invocation by the model changes an outcome.
 4. **Every skill expires.** Each ships with an eval and a cut rule written before its first run, enforced by `scripts/check.py`. It is re-run when the model changes and deleted when it stops beating the no-skill arm.
-5. **The existing skills go on trial.** `assess`, `grill`, and `verify` stay, frozen, as the rulebook arm of a head-to-head race against levers ([evals/race/](../../evals/race/README.md)). The race's pre-registered rules decide whether they are kept, cut down, or deleted.
+5. **The existing skills go on trial.** ~~`assess`, `grill`, and `verify` stay, frozen, as the rulebook arm of a head-to-head race against levers.~~ **Superseded by [ADR 0007](0007-delete-rulebook-skills.md):** those skills are deleted; the deferred race is abandoned as written.
 6. **A thin ticket runner is in scope** (the loop group). It runs inside a harness; it is not a daemon or service. Independent Ticket/Done trust is not Hechent's job ([ADR 0006](0006-docket-dissolves-on-redundancy.md)).
 
 ## Why
@@ -41,3 +41,7 @@ Each model generation closes more of those gaps, so procedural prose loses value
 ## Amendment (2026-12-07)
 
 **Starve the rulebook; defer the race.** Treat judgment skills (`assess`, `grill`, `verify`) as temporary patches for current models: frozen, not extended, not taught as the path forward. Hechent's time goes to levers and the loop. The race stays built with its pre-registered prune rules; it is not scheduled. Deletion still requires those rules (or a later cut), not belief alone. Decision 5 above is unchanged except for timing: the trial continues without a run date.
+
+## Amendment (2026-12-07, later)
+
+**Delete the rulebook skills.** Decision 5 and the starve/defer amendment above are superseded by [ADR 0007](0007-delete-rulebook-skills.md). `assess`, `grill`, and `verify` are removed from the live skill set; eval history and the abandoned race stay on disk.

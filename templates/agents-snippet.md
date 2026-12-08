@@ -1,5 +1,5 @@
 ## Hechent
 
-- Before the first edit for any request to change code, config, or docs, use the `assess` skill.
-- When decisions must be settled with the user before building, or a decision already agreed is unsettled during implementation, use the `grill` skill.
-- When asked to verify or self-review a change, and before saying a change works or opening a PR, use the `verify` skill. An obvious, narrowly scoped Light change may be checked directly, as `assess` describes.
+- Prefer levers and the loop over process prose: invoke skills by name when needed (`restate`, `run-ticket`, `make-verifier`, `proof-review`, …).
+- When intent is fuzzy, use `restate` before building. When a reversible choice is yours, use `arena` and pick by looking.
+- Before saying a change works or opening a PR, re-run the repo's verify/test commands (and `proof-review` when the change shipped with a proof). An obvious one-line docs fix may be checked directly.

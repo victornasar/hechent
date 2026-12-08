@@ -16,7 +16,7 @@ Deterministic foundations and Hechent's levers + loop are the lasting bet. Docke
 ## Why
 
 - The lasting trust is codebase constraints and re-runnable proof, not a second product's Done state.
-- Starving Docket without deleting the integration left dead paths in `assess` / `verify` / `run-ticket`.
+- Starving Docket without deleting the integration left dead paths in skills and `run-ticket` (same failure mode later cut the rulebook skills in [ADR 0007](0007-delete-rulebook-skills.md)).
 - Absorbing gates would couple judge and judged.
 
 ## Consequences

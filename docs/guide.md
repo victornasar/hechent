@@ -1,20 +1,20 @@
 # Guide: building with Hechent
 
-A short walkthrough of the older rulebook skills (`assess`, `grill`, `verify`). Prefer the lever and loop tools in the [README](../README.md) for new work. Those rulebook skills are frozen and starved ([ADR 0005](adr/0005-levers-over-rulebooks.md)).
+Prefer the lever and loop tools in the [README](../README.md). The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](adr/0007-delete-rulebook-skills.md)).
 
 ## Set up
 
 1. Claude Code: link [`skills/`](../skills/) into `.claude/skills/` (or `~/.claude/skills/`). Grok Build: run [`adapters/grok-build/install.sh`](../adapters/grok-build/install.sh), then reload.
-2. Optional for the rulebook arm only: paste [`templates/agents-snippet.md`](../templates/agents-snippet.md) into the project's `AGENTS.md`. Lever tools need no pointer; invoke them by name (`/restate`, `/run-ticket`, …).
+2. Optional: paste [`templates/agents-snippet.md`](../templates/agents-snippet.md) into the project's `AGENTS.md`. Lever and loop tools need no pointer beyond that; invoke them by name (`/restate`, `/run-ticket`, …).
 
-## The rulebook path (starved)
+## The loop
 
-1. **`assess`** — before the first edit: planning path (one-shot / grill / wayfinder) and verification level (Light / Standard / Strict).
-2. **`grill`** — only the decisions that belong to the human, fewest questions, each with a recommendation.
-3. Implement.
-4. **`verify`** — read-only; reports what ran and what did not. Does not decide Done; the human does.
+1. **`restate`** when the goal is fuzzy — grounded brief and a ready prompt.
+2. **`make-verifier`** (once) and **`maintain-levers`** so the repo has a re-runnable proof command.
+3. **`run-ticket`** — ticket in; branch plus proof out, with its own `proof-review` loop.
+4. You accept or reject on the proof artifacts.
 
-For the full procedure, read each skill's `SKILL.md`. For the current product shape, read the README and [ARCHITECTURE.md](../ARCHITECTURE.md).
+For reversible choices that are yours, use **`arena`**. For attacks that must be proven by a run, use **`interrogate`**.
 
 ## Docket
 

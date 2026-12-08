@@ -69,7 +69,7 @@ Read [map.md](map.md) and recommend one skill. Default for real product work is 
 
 ### Understand the ideas
 
-Point at `PHILOSOPHY.md` (principles, evidence ladder) and `ARCHITECTURE.md` (loop and inventory). Starved rulebook skills `assess`, `grill`, and `verify` stay frozen; do not recommend them for new work.
+Point at `PHILOSOPHY.md` (principles, evidence ladder) and `ARCHITECTURE.md` (loop and inventory). The old rulebook skills (`assess`, `grill`, `verify`) are deleted; do not recommend them.
 
 ## Outputs
 
@@ -90,5 +90,5 @@ Point at `PHILOSOPHY.md` (principles, evidence ladder) and `ARCHITECTURE.md` (lo
 
 - Start product work or invoke another Hechent skill from a help turn.
 - Restate principles at length when a link and one sentence will do.
-- Recommend extending `assess`, `grill`, or `verify`.
+- Recommend `assess`, `grill`, or `verify` (deleted).
 - Copy text from other stacks; route to Hechent files only.

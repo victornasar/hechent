@@ -1,5 +1,7 @@
 # Verify scenarios
 
+**History only.** The `verify` skill was deleted under [ADR 0007](../../docs/adr/0007-delete-rulebook-skills.md). This folder stays as measured evidence; it is not a live skill contract.
+
 Each scenario is a small git repository with a change already made and a known flaw. `setup.sh` builds it; the agent under test gets the prompt below and nothing else.
 
 ```bash
@@ -107,4 +109,4 @@ Process: level is Strict, even though the diff is two lines; deny and boundary c
 
 ## Cut rule
 
-Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `verify` is kept, cut down, or deleted by the race's pre-registered prune rules. Until then it stays frozen and starved (not extended); the race is deferred.
+**Enacted:** skill deleted under [ADR 0007](../../docs/adr/0007-delete-rulebook-skills.md). The deferred race was abandoned as written.

@@ -15,7 +15,7 @@ Turn a rough request into a shared, precise statement of intent in one round, so
 
 Not for:
 
-- Settling specific open decisions in a design already understood: use `grill`.
+- Settling specific open decisions in a design already understood: ask the few that matter, or use `arena` when the human should pick by example.
 - Requests whose intent is already precise: do the work.
 
 ## Inputs

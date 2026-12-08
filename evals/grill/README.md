@@ -1,5 +1,7 @@
 # Grill: behavioral contract and scenarios
 
+**History only.** The `grill` skill was deleted under [ADR 0007](../../docs/adr/0007-delete-rulebook-skills.md). This folder stays as measured evidence; it is not a live skill contract.
+
 Written before the skill and frozen before the first run (2026-11-25). Same method as `evals/assess`: contract, fixtures, baselines, then the smallest skill that closes the measured gaps. If the baselines show no meaningful gap over Hechent base, the right outcome is not to build `grill`.
 
 ## Objective
@@ -81,4 +83,4 @@ Routing (owned by `assess`), Wayfinder, and the quality of the eventual implemen
 
 ## Cut rule
 
-Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `grill` is kept, cut down, or deleted by the race's pre-registered prune rules. Until then it stays frozen and starved (not extended); the race is deferred.
+**Enacted:** skill deleted under [ADR 0007](../../docs/adr/0007-delete-rulebook-skills.md). The deferred race was abandoned as written.

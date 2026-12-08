@@ -27,10 +27,9 @@ Close calls:
 - `statechart` presents formal results; it does not replace the formal check.
 - `proof-review` is usually started by `run-ticket`. Invoke it alone when reviewing an existing branch and proof.
 - `interrogate` attacks with proven findings. `arena` builds alternatives for the human to pick.
-- `assess`, `grill`, and `verify` are frozen and starved. Do not recommend them for new work.
-
 Not in Hechent:
 
+- No `assess`, `grill`, or `verify` (deleted under ADR 0007). Use `restate` / `arena` for intent and levers plus `run-ticket` / `proof-review` for proof.
 - No `poteto-mode`, playbooks, or principle skills. Principles live in `PHILOSOPHY.md`.
 - No Docket Ticket / gates / Done workflow. Docket is archived.
 - Cursor built-ins (`/loop`, `/create-skill`, and similar) are not Hechent.

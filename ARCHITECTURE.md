@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Fifteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; eight have none yet. `assess`, `grill`, and `verify` are frozen and starved: do not extend them; invest in levers and the loop ([ADR 0005 amendment](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)). [The race](evals/race/README.md) is built, deferred, and still decides their fate if run.
+Status: Stage 3. Fifteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; eight have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
 
 ## Layers
 
@@ -11,7 +11,7 @@ Status: Stage 3. Fifteen user-invoked tools are written. Each is judged in the f
 | Principles | What good engineering means here | `PHILOSOPHY.md` |
 | Skills | Procedures an agent runs, one job each, mostly user-invoked | `skills/<name>/SKILL.md` |
 | Levers | Code the skills leave in the *target* repo: verifiers, checks, tests | the target repo, where it keeps scripts and tests |
-| Evals | One per skill, with a pre-registered cut rule; plus the race | `evals/<name>/`, `evals/race/` |
+| Evals | One per live skill, with a pre-registered cut rule; plus historical race/rulebook evals | `evals/<name>/`, `evals/race/` |
 | Checks | Deterministic checks on Hechent itself | `scripts/` |
 | Adapters | Per-harness packaging, only where harnesses differ | `adapters/<harness>/` (when needed) |
 
@@ -46,7 +46,6 @@ Each row stays only while its eval's cut rule holds.
 | Intent | `interrogate` | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
 | Intent | `arena` | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
 | Intent | `hechent-help` | user | Written; no use yet | Answer questions about Hechent and route to the skill or setup step that owns the answer |
-| Intent | `grill` | model | Frozen, starved; race deferred | Resolve the user's decisions with the fewest grounded questions |
 | Levers | `make-verifier` | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
 | Levers | `maintain-levers` | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
 | Levers | `make-formal-verifier` | user | Written; no use yet | One-command formal check (model/proof/SMT) for a high-cost property tests miss |
@@ -58,12 +57,10 @@ Each row stays only while its eval's cut rule holds.
 | Loop | `proof-review` | user | 4 uses (somali-civ) | Fresh context: re-run the proof, confirm checks fail at base, break the change, then read the diff |
 | Loop | `reflect` | user | 1 use (this repo) | Turn a session's mistakes into checks proven on the recreated mistake |
 | Loop | `recall` | user | 1 use, awaiting the user's confirmation | Rebuild where the user left off from git, worktrees, pull requests, and session history |
-| Starved | `assess` | model | Frozen, starved; race deferred | Set planning path and verification level; apply authority boundaries |
-| Starved | `verify` | model | Frozen, starved; race deferred | Read-only verification at a depth set by risk |
 
 A skill is written only with its eval and cut rule. Uses are logged in `evals/<name>/README.md`.
 
-Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnose`, `review`. No eval showed the model needs help coding; the measured gaps were decisions and proof.
+Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnose`, `review`. Deleted under [ADR 0007](docs/adr/0007-delete-rulebook-skills.md): `assess`, `grill`, `verify`. No eval showed the model needs help coding; the measured gaps were decisions and proof.
 
 ## Docket (archived)
 

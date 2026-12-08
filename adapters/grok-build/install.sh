@@ -15,6 +15,10 @@ install_plugin_tree() {
   cp "$root/.cursor-plugin/plugin.json" "$dest/.cursor-plugin/plugin.json"
   cp "$root/plugin.json" "$dest/plugin.json"
   cp "$root/adapters/grok-build/README.md" "$dest/README.md"
+  if [ -d "$root/assets" ]; then
+    mkdir -p "$dest/assets"
+    cp -R "$root/assets"/. "$dest/assets/"
+  fi
   for skill_dir in "$root/skills"/*/; do
     name="$(basename "$skill_dir")"
     mkdir -p "$dest/skills/$name"

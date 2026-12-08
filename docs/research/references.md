@@ -8,7 +8,7 @@ Version reviewed: `mattpocock-skills` 1.3.1 (installed Claude Code plugin).
 
 **Taken**
 
-- **Adaptive planning.** One-shot small work; grill when alignment is needed; wayfind when the work is too foggy for one session. This is Hechent's routing.
+- **Adaptive planning.** One-shot small work; grill when alignment is needed; wayfind when the work is too foggy for one session. Shaped early Hechent routing; the dedicated `grill` skill was later deleted ([ADR 0007](../adr/0007-delete-rulebook-skills.md)) in favor of `restate` / `arena` and levers.
 - **Grilling as rounds over a decision frontier.** Ask every question whose prerequisites are settled, each with a recommended answer, then recompute. Facts are the agent's job; decisions are the human's.
 - **Domain modeling discipline.** Challenge terms against the glossary as they are used, record resolved terms immediately, keep the glossary free of implementation detail. ADRs only when a decision is hard to reverse, surprising without context, and the result of a real trade-off.
 - **Wayfinder's actual behavior** (not its name): name the destination first; the map is an index of decision tickets, not a store; tickets resolve decisions, not deliverables; deliberate "fog of war" for questions not yet sharp enough to ticket; out-of-scope is recorded separately and never graduates; one ticket per session; when the map clears it hands off to a spec instead of building.
@@ -83,7 +83,7 @@ Version reviewed: 0.15.48.
 - Property-based UI testing: useful in target repos when a concrete need appears; no Bombadil skill until an eval demands it.
 - Operator-facing charts of formal results (TLA+/Lean → Mermaid, shortest bug paths) → Hechent `statechart`, paired with `make-formal-verifier`. pstack's toolchain scripts are not copied.
 
-**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments`, `create-verification-skill`, `create-formal-verification-skill`, or `statechart` scripts/text; a rigid 70% token quota; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
+**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments`, `create-verification-skill`, `create-formal-verification-skill`, or `statechart` scripts/text; a rigid 70% token quota; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep. Hechent later deleted its own rulebook skills (`assess`, `grill`, `verify`) when the deferred race could not run ([ADR 0007](../adr/0007-delete-rulebook-skills.md)), matching expire-dead-prose over keeping starved inventory.
 
 ## rstack (`michaelshimeles/rstack`)
 
@@ -101,7 +101,7 @@ Version reviewed: default branch, 2026-11-25.
 
 - A worktree for every edit, including small documentation changes. Hechent isolates when isolation buys something.
 - A fixed review score target (5/5 with zero findings) as the ship gate. Hechent triages each external finding on its merits, fixes valid ones, and explains rejections; a false positive is not fixed to raise a score.
-- A heavy screen-recording toolchain as the default evidence path. Hechent's `verify` should use what the harness and project already provide, and say when runtime verification is unavailable.
+- A heavy screen-recording toolchain as the default evidence path. Proof uses the harness and project verify commands (`proof-review`, repo levers), and says when runtime verification is unavailable.
 - A service layer as the default architecture. Hechent introduces boundaries when the code needs them.
 
 ## Docket (`victornasar/docket`) — archived 2026-12-07

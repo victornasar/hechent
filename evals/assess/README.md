@@ -1,5 +1,7 @@
 # Assess: behavioral contract and scenarios
 
+**History only.** The `assess` skill was deleted under [ADR 0007](../../docs/adr/0007-delete-rulebook-skills.md). This folder stays as measured evidence; it is not a live skill contract.
+
 Written before the skill, so the skill is built to pass a contract instead of the contract being written to fit the skill. If a scenario turns out to test the wrong thing, change it here first, with a reason, before changing the skill.
 
 ## What assess decides
@@ -102,4 +104,4 @@ The quality of grilling, wayfinding, or the implementation itself. This evaluati
 
 ## Cut rule
 
-Decided by [the race](../race/README.md) under [ADR 0005](../../docs/adr/0005-levers-over-rulebooks.md): `assess` is kept, cut down, or deleted by the race's pre-registered prune rules. Until then it stays frozen and starved (not extended); the race is deferred.
+**Enacted:** skill deleted under [ADR 0007](../../docs/adr/0007-delete-rulebook-skills.md). The deferred race was abandoned as written.
