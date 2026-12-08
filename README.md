@@ -33,8 +33,9 @@ The checks `run-ticket` relies on come from the lever tools: `make-verifier` bui
 | Say what you want | [`restate`](skills/restate/SKILL.md) | Says your goal back, grounded in your code, with the expert terms and what you haven't considered, and writes a prompt ready to hand off |
 | | [`interrogate`](skills/interrogate/SKILL.md) | Independent attackers try to break a plan or change. Only findings they prove by running something count |
 | | [`arena`](skills/arena/SKILL.md) | Builds two to four working versions so you choose by looking instead of specifying |
-| Leave checks behind | [`make-verifier`](skills/make-verifier/SKILL.md) | One command that runs your real app and checks every feature, each check seen failing once |
-| | [`maintain-levers`](skills/maintain-levers/SKILL.md) | Keeps that verifier honest as the code changes: new features covered, orphans dropped, hollow checks repaired |
+| Leave checks behind | [`make-verifier`](skills/make-verifier/SKILL.md) | Feature map + one command that runs your real app and checks every feature, each check seen failing once |
+| | [`maintain-levers`](skills/maintain-levers/SKILL.md) | Keeps that verifier and map honest as the code changes |
+| | [`make-formal-verifier`](skills/make-formal-verifier/SKILL.md) | One-command formal check (model/proof/SMT) where tests do not reach |
 | | [`bugs-to-tests`](skills/bugs-to-tests/SKILL.md) | Turns bugs you've already fixed into tests that fail if the bug comes back |
 | | [`prose-to-checks`](skills/prose-to-checks/SKILL.md) | Turns written rules into checks, then proposes deleting the prose |
 | | [`find-invariants`](skills/find-invariants/SKILL.md) | Finds rules your code silently relies on, then proves them or breaks them |

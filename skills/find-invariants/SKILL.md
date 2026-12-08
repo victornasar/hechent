@@ -16,6 +16,7 @@ Not for:
 
 - Example-based tests for known bugs: use `bugs-to-tests`.
 - UI behavior: use `make-verifier`.
+- Model checking or proofs when property tests cannot reach the case: use `make-formal-verifier`.
 
 ## Inputs
 
