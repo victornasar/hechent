@@ -1,0 +1,17 @@
+{
+  "name": "hechent",
+  "owner": {
+    "name": "Nasar Issa"
+  },
+  "metadata": {
+    "description": "Leave levers in your repo and take a ticket to a reviewed branch with a re-runnable proof.",
+    "version": "0.1.4"
+  },
+  "plugins": [
+    {
+      "name": "hechent",
+      "source": ".",
+      "description": "Leave levers in your repo and take a ticket to a reviewed branch with a re-runnable proof."
+    }
+  ]
+}
