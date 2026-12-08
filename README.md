@@ -6,9 +6,10 @@ Ship extremely fast at high quality: leave levers in your repo so agents do the 
 
 **Build levers, not rulebooks** ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)). A rulebook is prose the agent rereads on every task, and it gets less useful as models get smarter. A lever is code the agent leaves in your repo: a verifier that drives your real app, a lint, a regression test. It gets more useful as models get smarter, and anyone can re-run it.
 
-Three ideas follow from that:
+Ideas that follow:
 
 - **Skills are tools, not guidance.** You invoke one by name and it runs to the end on its own, like a command. It costs nothing until you call it. Nobody walks it through a ticket step by step.
+- **Skills beat chat memory; levers beat skills.** Long chats and summaries drift. A skill in git (this repo, GitHub, Origin) is the same procedure every time, outside the context window — that is how routines stay consistent. A lever goes further: the constraint lives in *your* repo as a check or type, so the next agent does not need the skill reread to stay honest. Put process in versioned skills; put lasting “don’t forget X” into checks (`prose-to-checks`, verifiers, tier-1 levers).
 - **Every check is seen failing.** A check that cannot fail proves nothing. Each one is proven by breaking the behavior it covers, breaking the effect (the state change) rather than the trigger (the button or toast). Expected values are written out, never imported from the code under test.
 - **Verification first.** Most agent tokens on runtime work go to running the real app, fixing what fails, and leaving reusable proof — not to more code or more prose.
 - **Every skill expires.** Each ships with a cut rule written before its first use. If it misses the rule, it is deleted. Models improve, and a skill that once helped can become noise.
@@ -97,9 +98,9 @@ Fully quit and reopen Grok Build, then invoke `/run-ticket` in a new chat. Detai
 | Grok Build | local plugin via `adapters/grok-build/install.sh` → `~/.cursor/plugins/local/hechent` |
 | Other agents that load `SKILL.md` folders | see your agent's docs |
 
-The tools need no pointer in your project's `AGENTS.md`. Invoke them by name, for example `/restate` and then `/run-ticket` with the prompt it writes. The rulebook skills are model-invoked and need the pointer in [`templates/agents-snippet.md`](templates/agents-snippet.md).
+The tools need no pointer in your project's `AGENTS.md`. Invoke them by name, for example `/restate` and then `/run-ticket` with the prompt it writes. Optional project wording: [`templates/agents-snippet.md`](templates/agents-snippet.md). Pin this repo (or a plugin install from it) so long routines and new chats load the same skills — do not paste skill text into the thread and expect it to survive.
 
-Tested so far with Claude Code. Grok Build loads the plugin from `~/.cursor/plugins/local/hechent`; only the rulebook skills have been eval-tested in this harness.
+Tested so far with Claude Code and Grok Build (plugin from `~/.cursor/plugins/local/hechent`). Field evidence lives under [`evals/`](evals/).
 
 ## Learn more
 
@@ -110,7 +111,7 @@ Tested so far with Claude Code. Grok Build loads the plugin from `~/.cursor/plug
 | [docs/skill-authoring.md](docs/skill-authoring.md) | How a skill is written, evaluated, and cut |
 | [docs/adr/](docs/adr/) | Key design decisions and why they were made |
 | [evals/](evals/) | Each skill's cut rule and use log, and the race |
-| [docs/guide.md](docs/guide.md) | Walkthrough of the older rulebook skills |
+| [docs/guide.md](docs/guide.md) | Short walkthrough of the lever loop |
 
 ## Contributing
 
