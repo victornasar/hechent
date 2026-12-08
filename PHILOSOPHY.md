@@ -1,8 +1,8 @@
 # Philosophy
 
-**Ethos:** ship extremely fast at high quality. Agents already write code quickly; quality holds when the repo makes the right thing the default — types, boundaries, checks, proof you can re-run — not when a human reads every line or steers every step. Comments and other unenforceable prose are not part of that control: they go stale and give agents an escape hatch to justify a patch. Judgment (rules, skills, prompts) is the thin residual, eval'd and expired when the model or the environment absorbs it.
+**Ethos:** ship extremely fast at high quality. Agents already write code quickly; quality holds when the repo makes the right thing the default — types, boundaries, checks, proof you can re-run — not when a human reads every line or steers every step. **Verification is the main agent spend:** proving behavior beats generating more code. An agent claiming it works is not evidence; it must demonstrate that it works. Comments and other unenforceable prose are not part of that control: they go stale and give agents an escape hatch to justify a patch. Judgment (rules, skills, prompts) is the thin residual, eval'd and expired when the model or the environment absorbs it.
 
-Build levers, not rulebooks. A lever is code the agent leaves behind that checks or does the work: a verifier that drives the real app, a lint, a property test. It gets more valuable as models improve. A rulebook is prose the agent rereads on every task, and it gets less valuable as models improve ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)). Spend tokens where they buy something. The more deterministic, the better.
+Build levers, not rulebooks. A lever is code the agent leaves behind that checks or does the work: a verifier that drives the real app, a lint, a property test. It gets more valuable as models improve. A rulebook is prose the agent rereads on every task, and it gets less valuable as models improve ([ADR 0005](docs/adr/0005-levers-over-rulebooks.md)). Spend tokens where they buy something — for runtime work, that is mostly verification. The more deterministic, the better.
 
 Agents make engineering discipline more important, not less. They produce code faster than a human can check it, so whatever is not checked by a tool is checked by nobody, or by an expensive human at the end. The existing codebase is their primary input: every bad pattern, workaround, deprecated API, or piece of debt looks "established" and is more likely to be copied. At high volume that multiplies. Keep foundations clean — delete or constrain what you do not want reproduced — so new changes stay healthy.
 
@@ -13,7 +13,7 @@ This file is the single source for Hechent's principles. Skills cite principles 
 Invest from the base up. Wider, more deterministic layers first; prose last.
 
 1. **Codebase and static constraints.** Shape, APIs, types, lints, architecture boundaries, and what the history already says — so illegal states are hard to express and agents copy the right pattern by default. Directory layout is context: put boundaries in the tree and enforce them with import or dependency rules so agents cannot wire the wrong layer to the wrong place. Remove dead and legacy surfaces you do not want copied.
-2. **Runtime and formal verification.** Tests, verifiers that drive the real app, invariants, property checks, and formal tools where they pay — proof of behavior, not explanation of intent.
+2. **Runtime and formal verification.** Tests, verifiers that drive the real app (shared feature vocabulary + a reusable driver/CLI), invariants, property checks, and formal tools where they pay — proof of behavior, not explanation of intent. Formal methods are another layer in the environment, not a silver bullet.
 3. **Prose.** Rules, skills, prompts, agent reasoning — only for decisions the layers above cannot settle, and only while evals show they help.
 4. **Human review.** Judgment on what still cannot be automated. As the base hardens, review shrinks toward inspecting verification artifacts (proof commands, screenshots, recordings, diagrams, formal results) — not line-by-line code reading. Spend it there, not on catching what a type checker would have caught.
 
@@ -70,10 +70,11 @@ Fix the first place the system went wrong, not the place the symptom surfaced.
 
 ### Evidence before explanation
 
-No claim of working behavior without evidence from execution. A check that did not run is reported as not run. A failing check is reported as failing.
+No claim of working behavior without evidence from execution. Compiling or unit tests alone do not prove the product works. A check that did not run is reported as not run. A failing check is reported as failing. Prefer reusable verification tooling (one command agents re-run) over reinventing how to drive the app each session. Present artifacts a human can inspect: command output, screenshots, recordings, diagrams, formal results.
 
-- In practice: every "verified" in a report names the command, its result, and the revision it ran against.
-- Not: manufacturing evidence where none is meaningful (a screen recording of a README edit).
+- In practice: every "verified" in a report names the command, its result, and the revision it ran against; for UI/CLI flows, run the real artifact before claiming done.
+- Not: manufacturing evidence where none is meaningful (a screen recording of a README edit), or treating "I inspected the code" as verification.
+- Token budget: when the change has runtime behavior, spend most of the session on verification and fixing what it finds — aspirational majority, not a rigid quota.
 
 ### Domain language matters
 

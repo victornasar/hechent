@@ -27,7 +27,7 @@ loop:    run-ticket              →  branch + proof, in its own worktree
            out-of-scope findings → follow-up tickets
 levers:  make-verifier, maintain-levers, bugs-to-tests, …
                                  →  the checks run-ticket and proof-review rely on
-trust:   Docket, when attached   →  approval, evidence gates, independent Review, Done
+human:   accept on the proof     →  inspect verification artifacts, not every line
 ```
 
 **Tools, not shepherding.** Each skill is invoked by name and runs to its end without a human steering it round by round. `run-ticket` closes its own review loop: it starts `proof-review` as a fresh-context subagent, fixes in-scope findings, and repeats until the review approves or three rounds pass. A skill that needs a human to carry it between steps has failed, and its use log records that.

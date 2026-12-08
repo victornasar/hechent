@@ -1,6 +1,6 @@
 # Hechent
 
-Ship extremely fast at high quality: leave levers in your repo so agents do the right thing by default, then take a ticket to a branch with a proof anyone can re-run. You say what you want; you accept the result without reading every line or steering round by round.
+Ship extremely fast at high quality: leave levers in your repo so agents do the right thing by default, then take a ticket to a branch with a proof anyone can re-run. Verification is the main spend — an agent saying it works is not evidence. You say what you want; you accept the result by inspecting the proof, not every line.
 
 ## How it works
 
@@ -10,6 +10,7 @@ Three ideas follow from that:
 
 - **Skills are tools, not guidance.** You invoke one by name and it runs to the end on its own, like a command. It costs nothing until you call it. Nobody walks it through a ticket step by step.
 - **Every check is seen failing.** A check that cannot fail proves nothing. Each one is proven by breaking the behavior it covers, breaking the effect (the state change) rather than the trigger (the button or toast). Expected values are written out, never imported from the code under test.
+- **Verification first.** Most agent tokens on runtime work go to running the real app, fixing what fails, and leaving reusable proof — not to more code or more prose.
 - **Every skill expires.** Each ships with a cut rule written before its first use. If it misses the rule, it is deleted. Models improve, and a skill that once helped can become noise.
 
 ## The loop

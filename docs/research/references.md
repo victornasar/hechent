@@ -76,9 +76,11 @@ Version reviewed: 0.15.48.
 - Comments / markdown as escape hatches: agents justify patches there (her example: `setTimeout` / rAF / idle to paper over an architecture clash); comments stale and unenforceable. Hechent **bans justifying code comments** and encodes real constraints as checks ([Encode lessons in structure](../../PHILOSOPHY.md#encode-lessons-in-structure)). pstack's `/no-comments` skill (Comment Sicko + architect) is not copied; ideas only.
 - Rules and skills as temporary bugfixes for model behavior that stronger models absorb: already [Skills expire](../../PHILOSOPHY.md#skills-expire).
 - Programming language choice as part of the agent harness: noted; Hechent does not add a language principle from this.
-- Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers.
+- Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers. Treat as another environment layer, not a default for every feature.
+- **Verification first / majority tokens on proof:** agents claiming "it works" is not evidence; human review inspects artifacts; reusable runtime drivers + feature vocabulary cut re-derivation. Stated in ethos and [Evidence before explanation](../../PHILOSOPHY.md#evidence-before-explanation); tooling is `make-verifier` / `maintain-levers` / `proof-review`, not a copied pstack skill.
+- Property-based UI testing and user-facing state charts: useful in target repos when a concrete need appears; Hechent does not ship Bombadil or a `statechart` skill until an eval demands it.
 
-**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments` skill verbatim; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
+**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" or "gardeners / weeds" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); copying pstack's `/no-comments`, `create-verification-skill`, `create-formal-verification-skill`, or `statechart` verbatim; a rigid 70% token quota; expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
 
 ## rstack (`michaelshimeles/rstack`)
 
