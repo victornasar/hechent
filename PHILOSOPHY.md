@@ -10,15 +10,14 @@ This file is the single source for Hechent's principles. Skills cite principles 
 
 ## Where facts come from
 
-Hechent allocates effort in this order:
+Invest from the base up. Wider, more deterministic layers first; prose last.
 
-1. **Codebase.** What the code, history, and existing docs already say.
-2. **Static analysis.** What compilers, type checkers, linters, and search can establish.
-3. **Verification.** What tests and running the real artifact prove.
-4. **Prose.** Agent reasoning and explanation, built on the three above.
-5. **Human review.** Judgment on what the layers above cannot settle.
+1. **Codebase and static constraints.** Shape, APIs, types, lints, architecture boundaries, and what the history already says — so illegal states are hard to express and agents copy the right pattern by default.
+2. **Runtime and formal verification.** Tests, verifiers that drive the real app, invariants, property checks, and formal tools where they pay — proof of behavior, not explanation of intent.
+3. **Prose.** Rules, skills, prompts, agent reasoning — only for decisions the layers above cannot settle, and only while evals show they help.
+4. **Human review.** Judgment on what still cannot be automated. Spend it there, not on catching what a type checker would have caught.
 
-This is an allocation of effort, not a ranking of importance. Human review matters most, which is exactly why it should be spent on decisions only a human can make, not on catching what a type checker would have caught.
+This is an allocation of effort, not a ranking of importance. Human review matters most, which is why the base must catch almost everything first.
 
 ## The evidence ladder
 

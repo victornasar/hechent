@@ -68,12 +68,13 @@ Version reviewed: 0.15.48.
 
 - Prefer naming concrete techniques over "software factory," which no longer distinguishes a practice from ordinary software engineering. Matches Hechent dropping the metaphor.
 - Outcome framing: speed with quality comes from hardening the environment (codebase + verification), not from a factory product. Stated as Hechent's ethos in `PHILOSOPHY.md`.
-- Push judgment into determinism where possible (codebase shape, static analysis, tests, formal methods, runtime checks, CI and eval loops). Agent judgment (rules, skills, prompts) is the residual that must be eval'd. No new philosophy taxonomy from the list.
-- Rules and skills as temporary bugfixes for model behavior that stronger models absorb: already Hechent's [Skills expire](../../PHILOSOPHY.md#skills-expire).
+- **Inverse trust pyramid** (invest base-up): (1) codebase + static/deterministic constraints, (2) runtime and formal verification, (3) thin prose/judgment. Mapped into Hechent's [Where facts come from](../../PHILOSOPHY.md#where-facts-come-from) in Hechent's words — not adopted as a "Poteto Pyramid" brand in product docs.
+- Mistake → deterministic check (lint, API that makes the error unrepresentable, design), not another instruction line: already [Encode lessons in structure](../../PHILOSOPHY.md#encode-lessons-in-structure).
+- Rules and skills as temporary bugfixes for model behavior that stronger models absorb: already [Skills expire](../../PHILOSOPHY.md#skills-expire).
 - Programming language choice as part of the agent harness: noted; Hechent does not add a language principle from this.
 - Formal methods (TLA+, Lean) can find real distributed bugs and are hard to keep in sync with code: already shapes `find-invariants` preferring property tests before model checkers.
 
-**Rejected:** Treating "factory" as a useful product category; expanding Hechent principles for the residual-size debate (how large agent judgment is across the SDLC). Cut rules already decide whether a judgment skill earns its keep.
+**Rejected:** Treating "factory" as a useful product category; using "Poteto Pyramid" as Hechent's public metaphor (keep levers / evidence ladder / cut rules); expanding a residual-size debate into new principles. Cut rules decide whether a judgment skill earns its keep.
 
 ## rstack (`michaelshimeles/rstack`)
 
