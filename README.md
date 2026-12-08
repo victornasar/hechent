@@ -58,6 +58,7 @@ The checks `run-ticket` relies on come from the lever tools: `make-verifier` bui
 | | [`reflect`](skills/reflect/SKILL.md) | Turns this session's mistakes into checks; hands recurring ones to `correct` |
 | | [`correct`](skills/correct/SKILL.md) | Stops recurring agent mistakes with structure (levers, types, lint, test) |
 | | [`show-work`](skills/show-work/SKILL.md) | Decision trail for long or unattended runs (evidence pointers, not a gate) |
+| | [`unattended-run`](skills/unattended-run/SKILL.md) | Drains an approved ticket queue while you're away; proof per unit; morning handoff |
 | | [`recall`](skills/recall/SKILL.md) | "Where did I leave off?" from git, worktrees, and pull requests |
 
 The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)). Their evals and the abandoned [race](evals/race/README.md) remain as history only.
@@ -72,7 +73,7 @@ Each tool you invoke is judged by its first real uses, logged with evidence in `
 - `run-ticket` fixed the chart bug unassisted. Its own review loop approved it after two rounds, for $2.28.
 - `bugs-to-tests` turned past fixes into tests proven to fail with each fix reverted.
 
-`restate`, `interrogate`, `arena`, `catch-up`, `hechent-help`, `harden-boundaries`, `ban-patterns`, `shape-types`, `single-path`, `make-idempotent`, `delete-dead`, `isolate-state`, `shrink-surface`, `one-owner`, `prose-to-checks`, `make-formal-verifier`, `maintain-formal-verifier`, `statechart`, `blast-radius`, `show-work`, and `correct` have no real use yet. They stay under their cut rules until they do.
+`restate`, `interrogate`, `arena`, `catch-up`, `hechent-help`, `harden-boundaries`, `ban-patterns`, `shape-types`, `single-path`, `make-idempotent`, `delete-dead`, `isolate-state`, `shrink-surface`, `one-owner`, `prose-to-checks`, `make-formal-verifier`, `maintain-formal-verifier`, `statechart`, `blast-radius`, `show-work`, `unattended-run`, and `correct` have no real use yet. They stay under their cut rules until they do.
 
 ## Install
 

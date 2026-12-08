@@ -14,7 +14,7 @@ Prefer the lever and loop tools in the [README](../README.md). The old rulebook 
 3. **`run-ticket`** — ticket in; branch plus proof out, with its own `proof-review` loop.
 4. You accept or reject on the proof artifacts.
 
-For reversible choices that are yours, use **`arena`**. For attacks that must be proven by a run, use **`interrogate`**. After a long turn in chat, **`catch-up`**; across branches and PRs, **`recall`**. For a multi-phase run you will review later, **`show-work`** (optional trail, not a gate).
+For reversible choices that are yours, use **`arena`**. For attacks that must be proven by a run, use **`interrogate`**. After a long turn in chat, **`catch-up`**; across branches and PRs, **`recall`**. For a multi-phase run you will review later, **`show-work`** (optional trail, not a gate). To drain an approved ticket queue while away, **`unattended-run`** (harness supplies the wake-ups; no merge to default unless you pre-authorized it).
 
 ## Docket
 

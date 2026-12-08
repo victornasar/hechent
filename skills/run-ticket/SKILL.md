@@ -17,6 +17,7 @@ Not for:
 - A rough idea whose goal is unclear: ask the user to run `restate` first.
 - A contested design choice the user wants to see options for: suggest `arena`.
 - Several dependent tickets at once: run them one at a time, in dependency order.
+- An approved queue while the user is away (overnight / automation): use `unattended-run`.
 
 ## Inputs
 

@@ -10,6 +10,7 @@ Use this table when the user needs a skill for a situation. Read that skill's `S
 | Compare working alternatives and pick by looking | `arena` |
 | Catch up on this chat since their last message; what waits on them | `catch-up` |
 | Leave a decision trail for a long/unattended run | `show-work` |
+| Keep shipping an approved ticket queue while away (overnight / auto) | `unattended-run` |
 | Lock layer/folder import boundaries as CI checks | `harden-boundaries` |
 | Ban escape-hatch APIs/workarounds; delete justifying comments | `ban-patterns` |
 | Make illegal domain states unrepresentable at a boundary | `shape-types` |
@@ -38,6 +39,7 @@ Close calls:
 - `restate` clarifies intent and stops. `run-ticket` builds and proves.
 - `catch-up` is this chat since their last message. `recall` is branches, worktrees, and PRs across time.
 - `show-work` leaves an optional decision log; it is not a gate or Done state.
+- `unattended-run` drains a frozen queue via `run-ticket`; it does not invent scope or merge to default. Harness cron/Automations wake it; Hechent does not own the clock.
 - `make-verifier` is runtime against the real app. `make-formal-verifier` is model/proof/SMT. Prefer `bugs-to-tests` property tests when a past bug class is enough. `maintain-formal-verifier` keeps an existing formal check honest; do not rebuild with `make-formal-verifier`.
 - `blast-radius` proves one safety fact for a change by running code. `proof-review` re-runs an existing proof suite in a fresh context.
 - `reflect` is this session. `correct` is recurring across the repo; it may invoke tier-1 levers.

@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Twenty-eight user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; the rest have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
+Status: Stage 3. Twenty-nine user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; the rest have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
 
 ## Layers
 
@@ -81,6 +81,7 @@ Primary tier only in the table. Common straddles: `single-path` and `make-idempo
 | Loop | `reflect` | 3 | user | 1 use (this repo) | Turn this session's mistakes into checks; hand recurring ones to `correct` |
 | Loop | `correct` | 2 | user | Written; no use yet | Make recurring agent mistakes impossible via tier-1 levers / types / lint / test |
 | Loop | `show-work` | 4 | user | Written; no use yet | Decision trail (one row per material choice with evidence pointers) for long/unattended runs; not a gate |
+| Loop | `unattended-run` | 4 | user | Written; no use yet | Drain an approved ticket queue while away: each unit via `run-ticket`, trail via `show-work`, hard stops; no irreversible defaults |
 | Loop | `recall` | 4 | user | 1 use, awaiting the user's confirmation | Rebuild where the user left off from git, worktrees, pull requests, and session history |
 
 A skill is written only with its eval and cut rule. Uses are logged in `evals/<name>/README.md`.

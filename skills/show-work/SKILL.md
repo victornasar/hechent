@@ -12,6 +12,7 @@ Leave a trail a human can audit after stepping away. One row per material decisi
 
 - The user asks to show your work, keep a decision log, or leave an audit trail for a long / unattended / multi-phase run.
 - A run will span many steps and they will review after the fact.
+- `unattended-run` is active (it drives this skill for the trail).
 
 Not for:
 

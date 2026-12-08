@@ -68,6 +68,7 @@ Read [map.md](map.md) and recommend one skill. Default for real product work is 
 | Catch up on this chat / what waits on me here | `catch-up` |
 | Where did I leave off across branches and PRs | `recall` |
 | Leave an audit trail for a long unattended run | `show-work` |
+| Overnight / autonomous drain of an approved ticket queue | `unattended-run` |
 | Same agent mistake keeps returning | `reflect` to leave a check, not advice |
 | Lost track of unfinished work | `recall` |
 
