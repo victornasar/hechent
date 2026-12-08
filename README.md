@@ -107,7 +107,7 @@ Tested so far with Claude Code and Grok Build (plugin from `~/.cursor/plugins/lo
 | Read | For |
 |---|---|
 | [PHILOSOPHY.md](PHILOSOPHY.md) | The principles, and the evidence ladder used to judge any claim |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the pieces fit: the loop, the inventory and each tool's status |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Loop, inventory, status, and each skill's trust-pyramid tier |
 | [docs/skill-authoring.md](docs/skill-authoring.md) | How a skill is written, evaluated, and cut |
 | [docs/adr/](docs/adr/) | Key design decisions and why they were made |
 | [evals/](evals/) | Each skill's cut rule and use log, and the race |

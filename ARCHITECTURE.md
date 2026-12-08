@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Twenty-four user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; seventeen have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
+Status: Stage 3. Twenty-eight user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; the rest have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
 
 ## Layers
 
@@ -40,36 +40,48 @@ human:   accept on the proof     →  inspect verification artifacts, not every 
 
 Each row stays only while its eval's cut rule holds.
 
-| Group | Skill | Invocation | Status | Job |
-|---|---|---|---|---|
-| Intent | `restate` | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms, bar/raw-start/proof, and unconsidered points; produce a ready prompt |
-| Intent | `interrogate` | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
-| Intent | `arena` | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
-| Intent | `catch-up` | user | Written; no use yet | Catch the user up on this chat since their last message; list waits with recommended picks |
-| Intent | `hechent-help` | user | Written; no use yet | Answer questions about Hechent and route to the skill or setup step that owns the answer |
-| Levers | `harden-boundaries` | user | Written; no use yet | Encode layer/folder import direction as a check that fails on illegal cross-wiring |
-| Levers | `ban-patterns` | user | Written; no use yet | Ban escape-hatch APIs/workarounds as checks; delete justifying comments |
-| Levers | `shape-types` | user | Written; no use yet | At a domain boundary, make illegal states unrepresentable; prove a bad value fails |
-| Levers | `single-path` | user | Written; no use yet | Migrate callers to one API, delete the legacy path, check fails if it returns |
-| Levers | `make-idempotent` | user | Written; no use yet | Make a state-changing op safe under retry; prove double-run |
-| Levers | `delete-dead` | user | Written; no use yet | Remove or quarantine dead surfaces agents copy; stay-dead check when useful |
-| Levers | `isolate-state` | user | Written; no use yet | Split shared mutable surfaces so concurrent writers do not clobber; ban check |
-| Levers | `shrink-surface` | user | Written; no use yet | Collapse live one-caller wrappers and over-wide exports; stay-shrunk check |
-| Levers | `one-owner` | user | Written; no use yet | Single write owner for a state concept; fail if writes scatter |
-| Levers | `make-verifier` | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
-| Levers | `maintain-verifier` | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
-| Levers | `make-formal-verifier` | user | Written; no use yet | One-command formal check (model/proof/SMT) for a high-cost property tests miss |
-| Levers | `maintain-formal-verifier` | user | Written; no use yet | Re-sync formal check with code after merges; label drift vs bug; mutation-prove updates |
-| Levers | `statechart` | user | Written; no use yet | Draw formal results as operator-facing Mermaid + plain bug paths for review |
-| Levers | `bugs-to-tests` | user | 1 use (somali-civ) | Turn fixed bugs from history into tests proven to fail with the fix reverted |
-| Levers | `prose-to-checks` | user | Written; no use yet | Turn enforceable written rules into checks proven on a violation; propose cutting the prose |
-| Loop | `run-ticket` | user | 2 uses (somali-civ); the second unassisted, approved by its own review loop | Take a ticket to a branch plus re-runnable proof: checks first, root-cause fix, all gates, its own proof-review loop |
-| Loop | `proof-review` | user | 4 uses (somali-civ) | Fresh context: re-run the proof, confirm checks fail at base, break the change, then read the diff |
-| Loop | `blast-radius` | user | Written; no use yet | Name the one safety fact for a change and prove it by running code; report uncleared risks |
-| Loop | `reflect` | user | 1 use (this repo) | Turn this session's mistakes into checks; hand recurring ones to `correct` |
-| Loop | `correct` | user | Written; no use yet | Make recurring agent mistakes impossible via tier-1 levers / types / lint / test |
-| Loop | `show-work` | user | Written; no use yet | Decision trail (one row per material choice with evidence pointers) for long/unattended runs; not a gate |
-| Loop | `recall` | user | 1 use, awaiting the user's confirmation | Rebuild where the user left off from git, worktrees, pull requests, and session history |
+**Group** is when you invoke (Intent / Levers / Loop). **Tier** is where the lasting control sits, refining [Where facts come from](PHILOSOPHY.md#where-facts-come-from) (PHILOSOPHY merges 1–2 into one base layer):
+
+| Tier | Meaning |
+|---|---|
+| 1 | Codebase shape — delete, shrink, ownership, migrate callers |
+| 2 | Static constraints — types, lints, import bans |
+| 3 | Runtime / formal verification — tests, verifiers, proven runs |
+| 4 | Prose / judgment — intent, orientation, residual procedure |
+| 5 | Human review — sample waits and verification artifacts |
+
+Primary tier only in the table. Common straddles: `single-path` and `make-idempotent` land checks in 2–3; `prose-to-checks` / `correct` / `reflect` start from judgment and leave structure in 1–3; `arena` / `interrogate` / `blast-radius` / `proof-review` / `show-work` feed tier 5.
+
+| Group | Skill | Tier | Invocation | Status | Job |
+|---|---|---|---|---|---|
+| Intent | `restate` | 4 | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms, bar/raw-start/proof, and unconsidered points; produce a ready prompt |
+| Intent | `interrogate` | 4 | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
+| Intent | `arena` | 4 | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
+| Intent | `catch-up` | 5 | user | Written; no use yet | Catch the user up on this chat since their last message; list waits with recommended picks |
+| Intent | `hechent-help` | 4 | user | Written; no use yet | Answer questions about Hechent and route to the skill or setup step that owns the answer |
+| Levers | `harden-boundaries` | 2 | user | Written; no use yet | Encode layer/folder import direction as a check that fails on illegal cross-wiring |
+| Levers | `ban-patterns` | 2 | user | Written; no use yet | Ban escape-hatch APIs/workarounds as checks; delete justifying comments |
+| Levers | `shape-types` | 2 | user | Written; no use yet | At a domain boundary, make illegal states unrepresentable; prove a bad value fails |
+| Levers | `single-path` | 1 | user | Written; no use yet | Migrate callers to one API, delete the legacy path, check fails if it returns |
+| Levers | `make-idempotent` | 1 | user | Written; no use yet | Make a state-changing op safe under retry; prove double-run |
+| Levers | `delete-dead` | 1 | user | Written; no use yet | Remove or quarantine dead surfaces agents copy; stay-dead check when useful |
+| Levers | `isolate-state` | 1 | user | Written; no use yet | Split shared mutable surfaces so concurrent writers do not clobber; ban check |
+| Levers | `shrink-surface` | 1 | user | Written; no use yet | Collapse live one-caller wrappers and over-wide exports; stay-shrunk check |
+| Levers | `one-owner` | 1 | user | Written; no use yet | Single write owner for a state concept; fail if writes scatter |
+| Levers | `make-verifier` | 3 | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
+| Levers | `maintain-verifier` | 3 | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
+| Levers | `make-formal-verifier` | 3 | user | Written; no use yet | One-command formal check (model/proof/SMT) for a high-cost property tests miss |
+| Levers | `maintain-formal-verifier` | 3 | user | Written; no use yet | Re-sync formal check with code after merges; label drift vs bug; mutation-prove updates |
+| Levers | `statechart` | 5 | user | Written; no use yet | Draw formal results as operator-facing Mermaid + plain bug paths for review |
+| Levers | `bugs-to-tests` | 3 | user | 1 use (somali-civ) | Turn fixed bugs from history into tests proven to fail with the fix reverted |
+| Levers | `prose-to-checks` | 2 | user | Written; no use yet | Turn enforceable written rules into checks proven on a violation; propose cutting the prose |
+| Loop | `run-ticket` | 3 | user | 2 uses (somali-civ); the second unassisted, approved by its own review loop | Take a ticket to a branch plus re-runnable proof: checks first, root-cause fix, all gates, its own proof-review loop |
+| Loop | `proof-review` | 3 | user | 4 uses (somali-civ) | Fresh context: re-run the proof, confirm checks fail at base, break the change, then read the diff |
+| Loop | `blast-radius` | 3 | user | Written; no use yet | Name the one safety fact for a change and prove it by running code; report uncleared risks |
+| Loop | `reflect` | 3 | user | 1 use (this repo) | Turn this session's mistakes into checks; hand recurring ones to `correct` |
+| Loop | `correct` | 2 | user | Written; no use yet | Make recurring agent mistakes impossible via tier-1 levers / types / lint / test |
+| Loop | `show-work` | 4 | user | Written; no use yet | Decision trail (one row per material choice with evidence pointers) for long/unattended runs; not a gate |
+| Loop | `recall` | 4 | user | 1 use, awaiting the user's confirmation | Rebuild where the user left off from git, worktrees, pull requests, and session history |
 
 A skill is written only with its eval and cut rule. Uses are logged in `evals/<name>/README.md`.
 
