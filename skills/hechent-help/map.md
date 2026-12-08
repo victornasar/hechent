@@ -1,0 +1,36 @@
+# Skill map
+
+Use this table when the user needs a skill for a situation. Read that skill's `SKILL.md` before you recommend it. Public copies: `https://github.com/victornasar/hechent/blob/main/skills/<name>/SKILL.md`.
+
+| The user wants to | Skill |
+|---|---|
+| Do a ticket with proof | `run-ticket` |
+| Sharpen a fuzzy goal into a ready prompt | `restate` |
+| Attack a plan or diff; keep only findings proven by a run | `interrogate` |
+| Compare working alternatives and pick by looking | `arena` |
+| Leave a one-command verifier that drives the real app | `make-verifier` |
+| Bring that verifier and feature map back in line | `maintain-levers` |
+| Formally check a race, invariant, or other property tests miss | `make-formal-verifier` |
+| Show formal results as Mermaid and plain bug paths | `statechart` |
+| Turn fixed bugs into regression tests | `bugs-to-tests` |
+| Turn written rules into checks and cut the prose | `prose-to-checks` |
+| Find silent invariants; prove or shrink counterexamples | `find-invariants` |
+| Re-run proof and break the change in a fresh context | `proof-review` |
+| Turn a session's mistakes into checks | `reflect` |
+| Catch up on unfinished work from git and PRs | `recall` |
+| Find their way around Hechent | `hechent-help` |
+
+Close calls:
+
+- `restate` clarifies intent and stops. `run-ticket` builds and proves.
+- `make-verifier` is runtime against the real app. `make-formal-verifier` is model/proof/SMT. Prefer `find-invariants` first when property tests can cover it.
+- `statechart` presents formal results; it does not replace the formal check.
+- `proof-review` is usually started by `run-ticket`. Invoke it alone when reviewing an existing branch and proof.
+- `interrogate` attacks with proven findings. `arena` builds alternatives for the human to pick.
+- `assess`, `grill`, and `verify` are frozen and starved. Do not recommend them for new work.
+
+Not in Hechent:
+
+- No `poteto-mode`, playbooks, or principle skills. Principles live in `PHILOSOPHY.md`.
+- No Docket Ticket / gates / Done workflow. Docket is archived.
+- Cursor built-ins (`/loop`, `/create-skill`, and similar) are not Hechent.

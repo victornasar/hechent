@@ -59,8 +59,9 @@ Version reviewed: 0.15.48.
 - **Adversaries whose findings survive only when proven by a run** (`interrogate`): basis for `interrogate`.
 - **Reconstructing working context from history and live state** (`recall`): basis for `recall`.
 - **Formal-verification skill generators**: their target (the code where bugs cost most and tests reach least) shaped `find-invariants`, which uses property tests before reaching for a model checker.
+- **User-invoked stack help** (`poteto-help`): answer orientation questions, hand one prompt, cite the owning file, and do not start the work. Basis for `hechent-help` (Hechent inventory and setup only; map kept inside the skill folder so relative links stay portable).
 
-**Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`), and the router every worker must read.
+**Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`), and the router every worker must read (`poteto-mode`). A help skill the user reaches for is not that router.
 
 ### Lauren Tan / AIE talk and follow-up (2026-12-07)
 

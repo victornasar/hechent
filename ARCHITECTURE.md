@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Fourteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; seven have none yet. `assess`, `grill`, and `verify` are frozen and starved: do not extend them; invest in levers and the loop ([ADR 0005 amendment](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)). [The race](evals/race/README.md) is built, deferred, and still decides their fate if run.
+Status: Stage 3. Fifteen user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; eight have none yet. `assess`, `grill`, and `verify` are frozen and starved: do not extend them; invest in levers and the loop ([ADR 0005 amendment](docs/adr/0005-levers-over-rulebooks.md#amendment-2026-12-07)). [The race](evals/race/README.md) is built, deferred, and still decides their fate if run.
 
 ## Layers
 
@@ -45,6 +45,7 @@ Each row stays only while its eval's cut rule holds.
 | Intent | `restate` | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms and unconsidered points; produce a ready prompt |
 | Intent | `interrogate` | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
 | Intent | `arena` | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
+| Intent | `hechent-help` | user | Written; no use yet | Answer questions about Hechent and route to the skill or setup step that owns the answer |
 | Intent | `grill` | model | Frozen, starved; race deferred | Resolve the user's decisions with the fewest grounded questions |
 | Levers | `make-verifier` | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
 | Levers | `maintain-levers` | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |

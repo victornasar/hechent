@@ -33,6 +33,7 @@ The checks `run-ticket` relies on come from the lever tools: `make-verifier` bui
 | Say what you want | [`restate`](skills/restate/SKILL.md) | Says your goal back, grounded in your code, with the expert terms and what you haven't considered, and writes a prompt ready to hand off |
 | | [`interrogate`](skills/interrogate/SKILL.md) | Independent attackers try to break a plan or change. Only findings they prove by running something count |
 | | [`arena`](skills/arena/SKILL.md) | Builds two to four working versions so you choose by looking instead of specifying |
+| | [`hechent-help`](skills/hechent-help/SKILL.md) | Answers questions about Hechent and points at the skill or setup step that owns the answer |
 | Leave checks behind | [`make-verifier`](skills/make-verifier/SKILL.md) | Feature map + one command that runs your real app and checks every feature, each check seen failing once |
 | | [`maintain-levers`](skills/maintain-levers/SKILL.md) | Keeps that verifier and map honest as the code changes |
 | | [`make-formal-verifier`](skills/make-formal-verifier/SKILL.md) | One-command formal check (model/proof/SMT) where tests do not reach |
@@ -57,7 +58,7 @@ Each tool you invoke is judged by its first real uses, logged with evidence in `
 - `run-ticket` fixed the chart bug unassisted. Its own review loop approved it after two rounds, for $2.28.
 - `bugs-to-tests` turned past fixes into tests proven to fail with each fix reverted.
 
-`restate`, `interrogate`, `arena`, `prose-to-checks`, and `find-invariants` have no real use yet. They stay under their cut rules until they do.
+`restate`, `interrogate`, `arena`, `hechent-help`, `prose-to-checks`, `make-formal-verifier`, `statechart`, and `find-invariants` have no real use yet. They stay under their cut rules until they do.
 
 ## Install
 
