@@ -33,7 +33,7 @@ Not for:
 3. **Baseline once.** On the default branch (or a clean worktree from it), run the repo’s gates. Record results in the log. If the verifier or full suite is already red for reasons outside the queue, note **baseline-red** and only proceed on units that cannot make it worse, or stop if the user required green baseline. Done when baseline is recorded.
 4. **Drain the queue in order.** For each unit:
    - If skipped-needs-human: log and continue.
-   - Follow `run-ticket` end-to-end (own worktree, proof first, review loop). Keep the main context on queue state and log rows; use subagents for `proof-review` and for bulk reads as that skill already does.
+   - Follow `run-ticket` end-to-end (proof first, review loop), giving each unit its own worktree: finished units stay in flight side by side, which is `run-ticket`'s concurrent-work condition for isolation. Keep the main context on queue state and log rows; use subagents for `proof-review` and for bulk reads as that skill already does.
    - After each unit: append `show-work` rows (branch/worktree, proof command + result, follow-ups).
    - **Stop the whole run** (do not start the next unit) if: a gate goes newly red and is not fixed inside that ticket’s three review rounds; proof is `INCONCLUSIVE`; budget/max units hit; an irreversible action is required and was not pre-authorized; the next unit depends on a human pick.
    Done when the queue is drained or a stop rule fired.

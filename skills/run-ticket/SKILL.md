@@ -104,7 +104,7 @@ Not for:
 
 ## Must not
 
-- Default to a worktree. Isolate only when the conditions in step 2 are met.
+- Create a worktree when none of step 2's conditions holds.
 - Edit outside the ticket branch / worktree.
 - Weaken, skip, or delete an existing check to make a gate pass.
 - Report a check as passing without its command and output.
