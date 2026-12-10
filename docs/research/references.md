@@ -67,6 +67,17 @@ Version reviewed: 0.15.48.
 
 **Rejected:** the principle skills (`principle-*`, about 25 of them; Hechent keeps principles in `PHILOSOPHY.md`), personal-style skills (`poteto-mode`, `automate-me`, `no-comments`, `unslop`, `bro`, `technical-writing`), the router every worker must read (`poteto-mode`), explainer stack (`how`, `why`, `teach`), playbook-when-stuck (`figure-it-out`), thin design sketch (`architect` — use `arena` / `shape-types` instead), and `swarm`. A help skill the user reaches for is not that router. Tier-1 architecture ideas from that gap later became lever skills `harden-boundaries`, `ban-patterns`, `shape-types`, `single-path`, `make-idempotent`, `delete-dead`, `isolate-state`, `shrink-surface`, and `one-owner` (checks in the target repo; not copied principle or `/no-comments` text). Tier-4 kept residual judgment thin: sharpen folded into `restate`; `catch-up` and `show-work` added as hypotheses with cut rules. Unattended overnight work is thin glue (`unattended-run` over `run-ticket` + `show-work`), not `figure-it-out` / `poteto-mode`; the harness owns the clock.
 
+### Third review, 2026-12-10: UI without the human as bottleneck
+
+Question: how does pstack get good UI without its author reviewing every screen? It ships no design-expertise skills. Its UI principles are two short user-invoked skills (`principle-experience-first`, `principle-exhaust-the-design-space`); the work is done by two `poteto-mode` playbooks (`prototype`, `visual-parity`), the verification skill, and video or screenshot proof. New designs are still judged by the human, from artifacts, once per decision.
+
+**Taken**
+
+- **Throwaway variants behind one switcher, screenshotted, with a recommendation** (prototype playbook): basis for `prototype`. Changed: built from the repo's real content and tokens, worst real case included, one sheet on disk, and a build request handed to `run-ticket`.
+- **Image diff against a frozen baseline instead of judging by eye, with the baseline off limits** (visual-parity playbook): basis for `make-visual-baseline`. Changed: a standing check in the target repo rather than a migration playbook, stability proven by three clean runs, every check seen failing on planted breaks, and re-acceptance as a separate command scoped to named views.
+
+**Rejected:** `principle-experience-first` as a principle or skill (scope trade-offs stay with the human; its checkable part, the details, becomes `make-visual-baseline`; its prototype line becomes `prototype`); `principle-minimize-reader-load` for UI (it is about code); `make-bot-ui` (webhook wiring, not design). UI design expertise (typography, hierarchy, composition) stays out of Hechent; tasteskills is a separate, opt-in repo with its own evals.
+
 ### Lauren Tan / AIE talk and follow-up (2026-12-07)
 
 **Taken**

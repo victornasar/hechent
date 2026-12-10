@@ -63,6 +63,8 @@ Read [map.md](map.md) and recommend one skill. Default for real product work is 
 | Slash skills missing after install | Grok Build: re-run `install.sh`, fully quit and reopen, new chat. Claude Code: confirm the symlink under `~/.claude/skills/` |
 | Agent claimed success from a green build | Ask for the real command, flow, or stored value. Prefer a verifier from `make-verifier` |
 | Verifier or feature map stale after app changes | `maintain-verifier` |
+| User keeps re-checking screens a change should not have touched | `make-visual-baseline` |
+| UI choice going round in nudges | `prototype` |
 | Formal check drifted after the code it covers changed | `maintain-formal-verifier`; present open bugs with `statechart` if useful |
 | What else could this small/risky diff break | `blast-radius` |
 | Catch up on this chat / what waits on me here | `catch-up` |

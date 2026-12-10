@@ -2,7 +2,7 @@
 
 How Hechent is structured. The why behind each choice lives in [PHILOSOPHY.md](PHILOSOPHY.md) (principles) and [docs/adr/](docs/adr/) (hard-to-reverse decisions). The current direction is [ADR 0005](docs/adr/0005-levers-over-rulebooks.md): build levers, not rulebooks.
 
-Status: Stage 3. Twenty-nine user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; the rest have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
+Status: Stage 3. Thirty-one user-invoked tools are written. Each is judged in the field by its use log and cut rule ([skill authoring](docs/skill-authoring.md#eval-and-cut-rule)). Seven have real uses on one target repo; the rest have none yet. The old rulebook skills (`assess`, `grill`, `verify`) are deleted ([ADR 0007](docs/adr/0007-delete-rulebook-skills.md)); their evals and the abandoned race stay as history.
 
 ## Layers
 
@@ -34,7 +34,7 @@ human:   accept on the proof     →  inspect verification artifacts, not every 
 
 **Proof is mutation-tested.** A check counts only once it has been seen failing. Lever skills break the effect (the state change) rather than the trigger (the button or toast). They write expected values out instead of importing them from the code under test. Both rules came from observed failures in the use logs.
 
-**Choices by example.** Reversible decisions that are the human's are settled by example where possible: `arena` builds the alternatives and the human picks. Only irreversible or outward-facing actions block (see [Human attention is expensive](PHILOSOPHY.md#human-attention-is-expensive)).
+**Choices by example.** Reversible decisions that are the human's are settled by example where possible: `prototype` sketches throwaway variants for a design question, `arena` builds working alternatives, and the human picks. Only irreversible or outward-facing actions block (see [Human attention is expensive](PHILOSOPHY.md#human-attention-is-expensive)).
 
 ## Skill inventory
 
@@ -57,6 +57,7 @@ Primary tier only in the table. Common straddles: `single-path` and `make-idempo
 | Intent | `restate` | 4 | user | Written; no use yet | Say back the user's goal grounded in the repo, with expert terms, bar/raw-start/proof, and unconsidered points; produce a ready prompt |
 | Intent | `interrogate` | 4 | user | Written; no use yet | Attack a plan or change from independent angles; keep only findings proven by a run |
 | Intent | `arena` | 4 | user | Written; no use yet | Build two to four versions in separate worktrees; the user picks by example |
+| Intent | `prototype` | 4 | user | Written; no use yet | Throwaway UI variants from real content behind one switcher; one sheet of screenshots with a recommendation |
 | Intent | `catch-up` | 5 | user | Written; no use yet | Catch the user up on this chat since their last message; list waits with recommended picks |
 | Intent | `hechent-help` | 4 | user | Written; no use yet | Answer questions about Hechent and route to the skill or setup step that owns the answer |
 | Levers | `harden-boundaries` | 2 | user | Written; no use yet | Encode layer/folder import direction as a check that fails on illegal cross-wiring |
@@ -70,6 +71,7 @@ Primary tier only in the table. Common straddles: `single-path` and `make-idempo
 | Levers | `one-owner` | 1 | user | Written; no use yet | Single write owner for a state concept; fail if writes scatter |
 | Levers | `make-verifier` | 3 | user | 1 use (somali-civ) | Feature map + one command that drives the real app per feature, each check seen failing once |
 | Levers | `maintain-verifier` | 3 | user | 1 use (somali-civ) | Re-check verifier and feature map against current code: cover, prune, repair hollow checks |
+| Levers | `make-visual-baseline` | 3 | user | Written; no use yet | Screenshot key views at fixed widths and states, diff against accepted baselines, review sheet; each check seen failing |
 | Levers | `make-formal-verifier` | 3 | user | Written; no use yet | One-command formal check (model/proof/SMT) for a high-cost property tests miss |
 | Levers | `maintain-formal-verifier` | 3 | user | Written; no use yet | Re-sync formal check with code after merges; label drift vs bug; mutation-prove updates |
 | Levers | `statechart` | 5 | user | Written; no use yet | Draw formal results as operator-facing Mermaid + plain bug paths for review |
@@ -107,8 +109,10 @@ Dropped under ADR 0005: `wayfinder`, `to-tickets`, `implement`, `ship`, `diagnos
 | Write-owner ban | lint/visibility so only the owner mutates a concept | `one-owner` |
 | Verifier | where the repo keeps scripts or tests, behind one entry command | `make-verifier` |
 | Feature map | data next to the verifier (ids, navigation, success criteria) | `make-verifier`, `maintain-verifier` |
+| Visual baseline | view list (data), baselines, check + scoped update command, review sheet in a named evidence dir | `make-visual-baseline` |
 | Formal check | model/proof/SMT assets + one entry command | `make-formal-verifier`, `maintain-formal-verifier` |
 | Formal chart | Mermaid + report under `.hechent/work/` or a scratch out dir | `statechart` |
+| Prototype sheet | throwaway; `.hechent/work/prototype-<slug>/` when ignored, else outside the repo; never merged | `prototype` |
 | Agent pointer | one line per lever in `AGENTS.md` | lever skills |
 | Checks and tests | the repo's existing lint, type, and test locations | lever skills |
 | Ready prompt | shown to the user; not written to disk | `restate` |

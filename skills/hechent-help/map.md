@@ -8,6 +8,7 @@ Use this table when the user needs a skill for a situation. Read that skill's `S
 | Sharpen a fuzzy goal into a ready prompt | `restate` |
 | Attack a plan or diff; keep only findings proven by a run | `interrogate` |
 | Compare working alternatives and pick by looking | `arena` |
+| See throwaway options for a layout or interaction before building | `prototype` |
 | Catch up on this chat since their last message; what waits on them | `catch-up` |
 | Leave a decision trail for a long/unattended run | `show-work` |
 | Keep shipping an approved ticket queue while away (overnight / auto) | `unattended-run` |
@@ -22,6 +23,7 @@ Use this table when the user needs a skill for a situation. Read that skill's `S
 | One write owner for a state concept | `one-owner` |
 | Leave a one-command verifier that drives the real app | `make-verifier` |
 | Bring that verifier and feature map back in line | `maintain-verifier` |
+| Stop re-checking unchanged screens; fail on unintended visual change | `make-visual-baseline` |
 | Formally check a race, invariant, or other property tests miss | `make-formal-verifier` |
 | Re-sync an existing formal check after the covered code moved | `maintain-formal-verifier` |
 | Show formal results as Mermaid and plain bug paths | `statechart` |
@@ -45,7 +47,8 @@ Close calls:
 - `reflect` is this session. `correct` is recurring across the repo; it may invoke tier-1 levers.
 - `statechart` presents formal results; it does not replace the formal check.
 - `proof-review` is usually started by `run-ticket`. Invoke it alone when reviewing an existing branch and proof.
-- `interrogate` attacks with proven findings. `arena` builds alternatives for the human to pick.
+- `interrogate` attacks with proven findings. `arena` builds working alternatives for the human to pick. `prototype` sketches throwaway variants in a scratch folder for one design question; the choice then goes to `run-ticket`.
+- `make-verifier` checks behavior. `make-visual-baseline` checks that screens look as accepted; it does not judge whether a design is good.
 - `harden-boundaries` is import/layer direction. `ban-patterns` is a specific API or workaround class. `shape-types` is the domain value at a boundary. `prose-to-checks` audits existing agent prose into checks.
 - `single-path` migrates a live dual API. `delete-dead` removes unused surfaces. `shrink-surface` shrinks live indirection. `make-idempotent` hardens retry/crash for one operation.
 - `isolate-state` splits shared files between concurrent writers. `one-owner` routes domain writes through one module. `shape-types` locks value shapes at a boundary.
